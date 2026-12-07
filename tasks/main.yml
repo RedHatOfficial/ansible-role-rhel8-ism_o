@@ -4,6 +4,11 @@
   tags:
   - always
 
+- name: Gather the service facts
+  ansible.builtin.service_facts: null
+  tags:
+  - always
+
 - name: Ensure aide is installed
   ansible.builtin.package:
     name: aide
@@ -21,6 +26,7 @@
   - CCE-80844-4
   - CJIS-5.10.1.3
   - DISA-STIG-RHEL-08-010359
+  - NIST-800-171-03.03.01
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-11.5
   - PCI-DSSv4-11.5.2
@@ -45,6 +51,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-82214-8
+  - NIST-800-171-03.01.06
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
   - PCI-DSSv4-2.2.6
@@ -118,6 +125,8 @@
   tags:
   - CCE-80847-7
   - DISA-STIG-RHEL-08-030670
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-CM-6(a)
   - enable_strategy
   - low_complexity
@@ -140,7 +149,6 @@
   - '"polkit" in ansible_facts.packages'
   tags:
   - CCE-82179-3
-  - NIST-800-171-3.1.16
   - NIST-800-53-AC-18(4)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-1.2
@@ -168,6 +176,13 @@
   tags:
   - CCE-82998-6
   - DISA-STIG-RHEL-08-040100
+  - NIST-800-171-03.13.01
+  - NIST-800-171-03.13.06
+  - NIST-800-172-03.12.04E
+  - NIST-800-172-03.13.04E
+  - NIST-800-172-03.13.09E
+  - NIST-800-172-03.13.10E
+  - NIST-800-172-03.13.15E
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-1.2
   - PCI-DSSv4-1.2.1
@@ -196,7 +211,9 @@
   tags:
   - CCE-83501-7
   - DISA-STIG-RHEL-08-040110
-  - NIST-800-171-3.1.16
+  - NIST-800-171-03.01.16
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
   - NIST-800-53-AC-18(3)
   - NIST-800-53-AC-18(a)
   - NIST-800-53-CM-6(a)
@@ -230,7 +247,6 @@
     != "disabled" )
   tags:
   - CCE-84297-1
-  - NIST-800-171-80424-5
   - enable_strategy
   - low_complexity
   - low_disruption
@@ -277,6 +293,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-82874-9
+  - NIST-800-171-03.03.02
   - PCI-DSS-Req-10.4
   - PCI-DSSv4-10.6
   - PCI-DSSv4-10.6.1
@@ -301,6 +318,8 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-80850-1
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -319,6 +338,8 @@
     state: absent
   tags:
   - CCE-82181-9
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
   - PCI-DSSv4-2.2
   - PCI-DSSv4-2.2.4
   - disable_strategy
@@ -342,6 +363,8 @@
   tags:
   - CCE-82182-7
   - DISA-STIG-RHEL-08-040000
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -369,7 +392,8 @@
     state: absent
   tags:
   - CCE-80849-3
-  - NIST-800-171-3.1.13
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
   - PCI-DSSv4-2.2
   - PCI-DSSv4-2.2.4
   - disable_strategy
@@ -392,6 +416,8 @@
     state: absent
   tags:
   - CCE-82189-2
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - disable_strategy
   - low_complexity
   - low_disruption
@@ -423,7 +449,6 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-80820-4
-  - NIST-800-171-3.1.12
   - NIST-800-53-AC-17(a)
   - NIST-800-53-CM-6(b)
   - NIST-800-53-CM-7(a)
@@ -466,6 +491,11 @@
   tags:
   - always
 
+- name: Gather the service facts
+  ansible.builtin.service_facts: null
+  tags:
+  - always
+
 - name: Enable rsyslog Service - Enable service rsyslog
   block:
   - name: Enable rsyslog Service - Enable Service rsyslog
@@ -479,6 +509,7 @@
   tags:
   - CCE-80886-5
   - DISA-STIG-RHEL-08-010561
+  - NIST-800-171-03.03.01
   - NIST-800-53-AU-4(1)
   - NIST-800-53-CM-6(a)
   - enable_strategy
@@ -512,8 +543,12 @@
   tags:
   - CCE-80877-4
   - DISA-STIG-RHEL-08-040101
-  - NIST-800-171-3.1.3
-  - NIST-800-171-3.4.7
+  - NIST-800-171-03.13.01
+  - NIST-800-171-03.13.06
+  - NIST-800-172-03.13.04E
+  - NIST-800-172-03.13.09E
+  - NIST-800-172-03.13.10E
+  - NIST-800-172-03.13.15E
   - NIST-800-53-AC-4
   - NIST-800-53-CA-3(5)
   - NIST-800-53-CM-6(a)
@@ -542,24 +577,24 @@
 
 - name: Disable Avahi Server Software - Disable service avahi-daemon
   block:
-  - name: Disable Avahi Server Software - Collect systemd Services Present in the System
-    ansible.builtin.command: systemctl -q list-unit-files --type service
-    register: service_exists
-    changed_when: false
-    failed_when: service_exists.rc not in [0, 1]
-    check_mode: false
   - name: Disable Avahi Server Software - Ensure avahi-daemon.service is Masked
     ansible.builtin.systemd:
       name: avahi-daemon.service
       state: stopped
       enabled: false
       masked: true
-    when: service_exists.stdout_lines is search("avahi-daemon.service", multiline=True)
+    when: '"avahi-daemon.service" in ansible_facts.services'
   - name: Unit Socket Exists - avahi-daemon.socket
-    ansible.builtin.command: systemctl -q list-unit-files avahi-daemon.socket
+    ansible.builtin.find:
+      paths:
+      - /etc/systemd/system
+      - /run/systemd/system
+      - /usr/lib/systemd/system
+      - /lib/systemd/system
+      - /usr/local/lib/systemd/system
+      patterns: avahi-daemon.socket
+      file_type: any
     register: socket_file_exists
-    changed_when: false
-    failed_when: socket_file_exists.rc not in [0, 1]
     check_mode: false
   - name: Disable Avahi Server Software - Disable Socket avahi-daemon
     ansible.builtin.systemd:
@@ -567,9 +602,14 @@
       enabled: false
       state: stopped
       masked: true
-    when: socket_file_exists.stdout_lines is search("avahi-daemon.socket", multiline=True)
+    when: socket_file_exists.matched > 0
   tags:
   - CCE-82188-4
+  - NIST-800-171-03.14.06
+  - NIST-800-172-03.11.09E
+  - NIST-800-172-03.14.17E
+  - NIST-800-172-03.14.18E
+  - NIST-800-172-03.14.19E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -594,24 +634,24 @@
 
 - name: Disable KDump Kernel Crash Analyzer (kdump) - Disable service kdump
   block:
-  - name: Disable KDump Kernel Crash Analyzer (kdump) - Collect systemd Services Present in the System
-    ansible.builtin.command: systemctl -q list-unit-files --type service
-    register: service_exists
-    changed_when: false
-    failed_when: service_exists.rc not in [0, 1]
-    check_mode: false
   - name: Disable KDump Kernel Crash Analyzer (kdump) - Ensure kdump.service is Masked
     ansible.builtin.systemd:
       name: kdump.service
       state: stopped
       enabled: false
       masked: true
-    when: service_exists.stdout_lines is search("kdump.service", multiline=True)
+    when: '"kdump.service" in ansible_facts.services'
   - name: Unit Socket Exists - kdump.socket
-    ansible.builtin.command: systemctl -q list-unit-files kdump.socket
+    ansible.builtin.find:
+      paths:
+      - /etc/systemd/system
+      - /run/systemd/system
+      - /usr/lib/systemd/system
+      - /lib/systemd/system
+      - /usr/local/lib/systemd/system
+      patterns: kdump.socket
+      file_type: any
     register: socket_file_exists
-    changed_when: false
-    failed_when: socket_file_exists.rc not in [0, 1]
     check_mode: false
   - name: Disable KDump Kernel Crash Analyzer (kdump) - Disable Socket kdump
     ansible.builtin.systemd:
@@ -619,7 +659,7 @@
       enabled: false
       state: stopped
       masked: true
-    when: socket_file_exists.stdout_lines is search("kdump.socket", multiline=True)
+    when: socket_file_exists.matched > 0
   tags:
   - CCE-80878-2
   - DISA-STIG-RHEL-08-010670
@@ -709,24 +749,24 @@
 
 - name: Disable xinetd Service - Disable service xinetd
   block:
-  - name: Disable xinetd Service - Collect systemd Services Present in the System
-    ansible.builtin.command: systemctl -q list-unit-files --type service
-    register: service_exists
-    changed_when: false
-    failed_when: service_exists.rc not in [0, 1]
-    check_mode: false
   - name: Disable xinetd Service - Ensure xinetd.service is Masked
     ansible.builtin.systemd:
       name: xinetd.service
       state: stopped
       enabled: false
       masked: true
-    when: service_exists.stdout_lines is search("xinetd.service", multiline=True)
+    when: '"xinetd.service" in ansible_facts.services'
   - name: Unit Socket Exists - xinetd.socket
-    ansible.builtin.command: systemctl -q list-unit-files xinetd.socket
+    ansible.builtin.find:
+      paths:
+      - /etc/systemd/system
+      - /run/systemd/system
+      - /usr/lib/systemd/system
+      - /lib/systemd/system
+      - /usr/local/lib/systemd/system
+      patterns: xinetd.socket
+      file_type: any
     register: socket_file_exists
-    changed_when: false
-    failed_when: socket_file_exists.rc not in [0, 1]
     check_mode: false
   - name: Disable xinetd Service - Disable Socket xinetd
     ansible.builtin.systemd:
@@ -734,10 +774,9 @@
       enabled: false
       state: stopped
       masked: true
-    when: socket_file_exists.stdout_lines is search("xinetd.socket", multiline=True)
+    when: socket_file_exists.matched > 0
   tags:
   - CCE-80888-1
-  - NIST-800-171-3.4.7
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -760,24 +799,24 @@
 
 - name: Disable Squid - Disable service squid
   block:
-  - name: Disable Squid - Collect systemd Services Present in the System
-    ansible.builtin.command: systemctl -q list-unit-files --type service
-    register: service_exists
-    changed_when: false
-    failed_when: service_exists.rc not in [0, 1]
-    check_mode: false
   - name: Disable Squid - Ensure squid.service is Masked
     ansible.builtin.systemd:
       name: squid.service
       state: stopped
       enabled: false
       masked: true
-    when: service_exists.stdout_lines is search("squid.service", multiline=True)
+    when: '"squid.service" in ansible_facts.services'
   - name: Unit Socket Exists - squid.socket
-    ansible.builtin.command: systemctl -q list-unit-files squid.socket
+    ansible.builtin.find:
+      paths:
+      - /etc/systemd/system
+      - /run/systemd/system
+      - /usr/lib/systemd/system
+      - /lib/systemd/system
+      - /usr/local/lib/systemd/system
+      patterns: squid.socket
+      file_type: any
     register: socket_file_exists
-    changed_when: false
-    failed_when: socket_file_exists.rc not in [0, 1]
     check_mode: false
   - name: Disable Squid - Disable Socket squid
     ansible.builtin.systemd:
@@ -785,7 +824,7 @@
       enabled: false
       state: stopped
       masked: true
-    when: socket_file_exists.stdout_lines is search("squid.socket", multiline=True)
+    when: socket_file_exists.matched > 0
   tags:
   - CCE-82190-0
   - disable_strategy
@@ -807,24 +846,24 @@
 
 - name: Disable snmpd Service - Disable service snmpd
   block:
-  - name: Disable snmpd Service - Collect systemd Services Present in the System
-    ansible.builtin.command: systemctl -q list-unit-files --type service
-    register: service_exists
-    changed_when: false
-    failed_when: service_exists.rc not in [0, 1]
-    check_mode: false
   - name: Disable snmpd Service - Ensure snmpd.service is Masked
     ansible.builtin.systemd:
       name: snmpd.service
       state: stopped
       enabled: false
       masked: true
-    when: service_exists.stdout_lines is search("snmpd.service", multiline=True)
+    when: '"snmpd.service" in ansible_facts.services'
   - name: Unit Socket Exists - snmpd.socket
-    ansible.builtin.command: systemctl -q list-unit-files snmpd.socket
+    ansible.builtin.find:
+      paths:
+      - /etc/systemd/system
+      - /run/systemd/system
+      - /usr/lib/systemd/system
+      - /lib/systemd/system
+      - /usr/local/lib/systemd/system
+      patterns: snmpd.socket
+      file_type: any
     register: socket_file_exists
-    changed_when: false
-    failed_when: socket_file_exists.rc not in [0, 1]
     check_mode: false
   - name: Disable snmpd Service - Disable Socket snmpd
     ansible.builtin.systemd:
@@ -832,7 +871,7 @@
       enabled: false
       state: stopped
       masked: true
-    when: socket_file_exists.stdout_lines is search("snmpd.socket", multiline=True)
+    when: socket_file_exists.matched > 0
   tags:
   - CCE-82758-4
   - disable_strategy
@@ -899,9 +938,8 @@
   - CCE-80872-5
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030181
-  - NIST-800-171-3.3.1
-  - NIST-800-171-3.3.2
-  - NIST-800-171-3.3.6
+  - NIST-800-171-03.03.01
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(g)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-10
@@ -954,8 +992,6 @@
   tags:
   - CCE-80857-6
   - CJIS-5.10.4.1
-  - NIST-800-171-3.3.8
-  - NIST-800-171-3.4.1
   - NIST-800-53-AU-9(3)
   - NIST-800-53-CM-6(c)
   - NIST-800-53-CM-6(d)
@@ -987,8 +1023,6 @@
   tags:
   - CCE-80857-6
   - CJIS-5.10.4.1
-  - NIST-800-171-3.3.8
-  - NIST-800-171-3.4.1
   - NIST-800-53-AU-9(3)
   - NIST-800-53-CM-6(c)
   - NIST-800-53-CM-6(d)
@@ -1024,8 +1058,6 @@
   tags:
   - CCE-80857-6
   - CJIS-5.10.4.1
-  - NIST-800-171-3.3.8
-  - NIST-800-171-3.4.1
   - NIST-800-53-AU-9(3)
   - NIST-800-53-CM-6(c)
   - NIST-800-53-CM-6(d)
@@ -1062,8 +1094,6 @@
   tags:
   - CCE-80857-6
   - CJIS-5.10.4.1
-  - NIST-800-171-3.3.8
-  - NIST-800-171-3.4.1
   - NIST-800-53-AU-9(3)
   - NIST-800-53-CM-6(c)
   - NIST-800-53-CM-6(d)
@@ -1081,6 +1111,7 @@
 
 - name: Reinstall packages of files with incorrect hash
   ansible.builtin.command: '{{ package_manager_reinstall_cmd }} ''{{ item }}'''
+  changed_when: true
   with_items: '{{ list_of_packages.results | map(attribute=''stdout_lines'') | list | unique }}'
   when:
   - high_complexity | bool
@@ -1096,8 +1127,6 @@
   tags:
   - CCE-80857-6
   - CJIS-5.10.4.1
-  - NIST-800-171-3.3.8
-  - NIST-800-171-3.4.1
   - NIST-800-53-AU-9(3)
   - NIST-800-53-CM-6(c)
   - NIST-800-53-CM-6(d)
@@ -1131,8 +1160,6 @@
   tags:
   - CCE-82196-7
   - CJIS-5.10.4.1
-  - NIST-800-171-3.3.8
-  - NIST-800-171-3.4.1
   - NIST-800-53-AU-9(3)
   - NIST-800-53-CM-6(c)
   - NIST-800-53-CM-6(d)
@@ -1168,8 +1195,6 @@
   tags:
   - CCE-82196-7
   - CJIS-5.10.4.1
-  - NIST-800-171-3.3.8
-  - NIST-800-171-3.4.1
   - NIST-800-53-AU-9(3)
   - NIST-800-53-CM-6(c)
   - NIST-800-53-CM-6(d)
@@ -1187,6 +1212,7 @@
 
 - name: Correct file ownership with RPM
   ansible.builtin.command: rpm --restore '{{ item }}'
+  changed_when: true
   with_items: '{{ list_of_packages.results | map(attribute=''stdout_lines'') | list | unique }}'
   when:
   - high_complexity | bool
@@ -1201,8 +1227,6 @@
   tags:
   - CCE-82196-7
   - CJIS-5.10.4.1
-  - NIST-800-171-3.3.8
-  - NIST-800-171-3.4.1
   - NIST-800-53-AU-9(3)
   - NIST-800-53-CM-6(c)
   - NIST-800-53-CM-6(d)
@@ -1237,8 +1261,6 @@
   tags:
   - CCE-80858-4
   - CJIS-5.10.4.1
-  - NIST-800-171-3.3.8
-  - NIST-800-171-3.4.1
   - NIST-800-53-AU-9(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-6(c)
@@ -1275,8 +1297,6 @@
   tags:
   - CCE-80858-4
   - CJIS-5.10.4.1
-  - NIST-800-171-3.3.8
-  - NIST-800-171-3.4.1
   - NIST-800-53-AU-9(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-6(c)
@@ -1295,6 +1315,7 @@
 
 - name: Correct file permissions with RPM
   ansible.builtin.command: rpm --restore '{{ item }}'
+  changed_when: true
   with_items: '{{ list_of_packages.results | map(attribute=''stdout_lines'') | list | unique }}'
   when:
   - high_complexity | bool
@@ -1309,8 +1330,6 @@
   tags:
   - CCE-80858-4
   - CJIS-5.10.4.1
-  - NIST-800-171-3.3.8
-  - NIST-800-171-3.4.1
   - NIST-800-53-AU-9(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-6(c)
@@ -1504,6 +1523,7 @@
 
 - name: Configure System Cryptography Policy - Verify that Crypto Policy is Set (runtime)
   ansible.builtin.command: /usr/bin/update-crypto-policies --set {{ var_system_crypto_policy }}
+  changed_when: true
   when:
   - DISA_STIG_RHEL_08_010020 | bool
   - DISA_STIG_RHEL_08_010270 | bool
@@ -1547,8 +1567,9 @@
   ansible.builtin.lineinfile:
     dest: /etc/sysconfig/sshd
     state: absent
-    regexp: (?i)^\s*CRYPTO_POLICY.*$
+    regexp: (?i)^\s*CRYPTO_POLICY\s*=.*$
   when:
+  - DISA_STIG_RHEL_08_010287 | bool
   - configure_ssh_crypto_policy | bool
   - disable_strategy | bool
   - low_complexity | bool
@@ -1558,6 +1579,82 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-80939-2
+  - DISA-STIG-RHEL-08-010287
+  - NIST-800-171-03.01.12
+  - NIST-800-172-03.01.05E
+  - NIST-800-172-03.01.06E
+  - NIST-800-53-AC-17(2)
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-MA-4(6)
+  - NIST-800-53-SC-13
+  - PCI-DSS-Req-2.2
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.7
+  - configure_ssh_crypto_policy
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - medium_severity
+  - reboot_required
+
+- name: Configure SSH to use System Crypto Policy - Add the Commented CRYPTO_POLICY Directive
+  ansible.builtin.lineinfile:
+    dest: /etc/sysconfig/sshd
+    state: present
+    create: true
+    mode: '0644'
+    line: '# CRYPTO_POLICY='
+  when:
+  - DISA_STIG_RHEL_08_010287 | bool
+  - configure_ssh_crypto_policy | bool
+  - disable_strategy | bool
+  - low_complexity | bool
+  - medium_disruption | bool
+  - medium_severity | bool
+  - reboot_required | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-80939-2
+  - DISA-STIG-RHEL-08-010287
+  - NIST-800-171-03.01.12
+  - NIST-800-172-03.01.05E
+  - NIST-800-172-03.01.06E
+  - NIST-800-53-AC-17(2)
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-MA-4(6)
+  - NIST-800-53-SC-13
+  - PCI-DSS-Req-2.2
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.7
+  - configure_ssh_crypto_policy
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - medium_severity
+  - reboot_required
+
+- name: Configure SSH to use System Crypto Policy - Restart the SSH Daemon
+  ansible.builtin.systemd:
+    name: sshd.service
+    state: restarted
+  when:
+  - DISA_STIG_RHEL_08_010287 | bool
+  - configure_ssh_crypto_policy | bool
+  - disable_strategy | bool
+  - low_complexity | bool
+  - medium_disruption | bool
+  - medium_severity | bool
+  - reboot_required | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - ('sshd.service' in ansible_facts.services)
+  tags:
+  - CCE-80939-2
+  - DISA-STIG-RHEL-08-010287
+  - NIST-800-171-03.01.12
+  - NIST-800-172-03.01.05E
+  - NIST-800-172-03.01.06E
   - NIST-800-53-AC-17(2)
   - NIST-800-53-AC-17(a)
   - NIST-800-53-CM-6(a)
@@ -1576,6 +1673,7 @@
 - name: Put a file with shell wrapper to configure OpenSSL to always use strong entropy
   copy:
     dest: /etc/profile.d/openssl-rand.sh
+    mode: '0644'
     content: "# provide a default -rand /dev/random option to openssl commands that\n# support it\n\n# written inefficiently\
       \ for maximum shell compatibility\nopenssl()\n(\n  openssl_bin=/usr/bin/openssl\n\n  case \"$*\" in\n    # if user specified\
       \ -rand, honor it\n    *\\ -rand\\ *|*\\ -help*) exec $openssl_bin \"$@\" ;;\n  esac\n\n  cmds=`$openssl_bin list -digest-commands\
@@ -1599,11 +1697,28 @@
   - openssl_use_strong_entropy | bool
   - restrict_strategy | bool
 
-- name: Find /etc/sudoers.d/ files
-  ansible.builtin.find:
-    paths:
-    - /etc/sudoers.d/
-  register: sudoers
+- name: Comment out the sudoers entries that hold !authenticate
+  ansible.builtin.shell:
+    cmd: "set -o pipefail\nrejected=0\nfor f in /etc/sudoers /etc/sudoers.d/* ; do\n  if [ ! -f \"$f\" ] ; then\n    continue\n\
+      \  fi\n  # The entries that hold \"!authenticate\", as first:last line numbers,\n  # read as sudo reads them: a backslash\
+      \ followed only by blanks continues\n  # the entry, another backslash escapes the next character, a double quote\n \
+      \ # opens or closes a string in a Defaults entry (a command reads it as an\n  # ordinary character), and outside a string\
+      \ a # that starts no user or\n  # group ID begins a comment, which ends the entry at its line.\n  entries=$(awk 'function\
+      \ continues(line, defaults,  i, ch) {\n        for (i = 1; i <= length(line); i++) {\n          ch = substr(line, i,\
+      \ 1)\n          if (ch == \"\\\\\") {\n            if (substr(line, i + 1) ~ /^[ \\t]*$/)\n              return 1\n\
+      \            i++\n          } else if (ch == \"\\\"\" && defaults) {\n            q = !q\n          } else if (ch ==\
+      \ \"#\" && !q && substr(line, i + 1) !~ /^-?[0-9]/) {\n            return 0\n          }\n        }\n        return\
+      \ 0\n      }\n      {\n        if (c) { t = t \" \" $0 } else { s = NR; t = $0; q = 0; d = ($0 ~ /^[ \\t]*Defaults([\
+      \ \\t:@!>]|$)/) }\n        c = continues($0, d)\n        if (c) { sub(/\\\\[ \\t]*$/, \"\", t) } else { print s \":\"\
+      \ NR \":\" t }\n      } END { if (c) print s \":\" NR \":\" t }' \"$f\" |\n    grep -P '^\\d+:\\d+:(?!#).*[\\s,=):]\\\
+      !authenticate' | cut -d: -f1,2)\n  if [ -z \"$entries\" ] ; then\n    continue\n  fi\n  # The copy sits beside the file,\
+      \ so visudo resolves relative includes.\n  tmp=$(mktemp \"$f.XXXXXX\")\n  cat \"$f\" > \"$tmp\"\n  for range in $entries;\
+      \ do\n    sed -i \"${range%:*},${range#*:}s/^/# /\" \"$tmp\"\n  done\n  if /usr/sbin/visudo -cf \"$tmp\" > /dev/null\
+      \ 2>&1; then\n    cat \"$tmp\" > \"$f\"\n    echo \"Commented out !authenticate in $f\"\n  else\n    echo \"Fail to\
+      \ validate $f with visudo\" >&2\n    rejected=1\n  fi\n  rm -f \"$tmp\"\ndone\nexit \"$rejected\"\n"
+    executable: /bin/bash
+  register: result_sudo_remove_config
+  changed_when: result_sudo_remove_config.stdout != ""
   when:
   - DISA_STIG_RHEL_08_010381 | bool
   - low_complexity | bool
@@ -1616,6 +1731,9 @@
   tags:
   - CCE-82202-3
   - DISA-STIG-RHEL-08-010381
+  - NIST-800-171-03.01.05
+  - NIST-800-171-03.01.06
+  - NIST-800-171-03.01.07
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-11
   - low_complexity
@@ -1625,41 +1743,28 @@
   - restrict_strategy
   - sudo_remove_no_authenticate
 
-- name: Remove lines containing !authenticate from sudoers files
-  ansible.builtin.replace:
-    regexp: (^(?!#).*[\s]+\!authenticate.*$)
-    replace: '# \g<1>'
-    path: '{{ item.path }}'
-    validate: /usr/sbin/visudo -cf %s
-  with_items:
-  - path: /etc/sudoers
-  - '{{ sudoers.files }}'
-  when:
-  - DISA_STIG_RHEL_08_010381 | bool
-  - low_complexity | bool
-  - low_disruption | bool
-  - medium_severity | bool
-  - no_reboot_needed | bool
-  - restrict_strategy | bool
-  - sudo_remove_no_authenticate | bool
-  - '"kernel-core" in ansible_facts.packages'
-  tags:
-  - CCE-82202-3
-  - DISA-STIG-RHEL-08-010381
-  - NIST-800-53-CM-6(a)
-  - NIST-800-53-IA-11
-  - low_complexity
-  - low_disruption
-  - medium_severity
-  - no_reboot_needed
-  - restrict_strategy
-  - sudo_remove_no_authenticate
-
-- name: Find /etc/sudoers.d/ files
-  ansible.builtin.find:
-    paths:
-    - /etc/sudoers.d/
-  register: sudoers
+- name: Comment out the sudoers entries that hold NOPASSWD
+  ansible.builtin.shell:
+    cmd: "set -o pipefail\nrejected=0\nfor f in /etc/sudoers /etc/sudoers.d/* ; do\n  if [ ! -f \"$f\" ] ; then\n    continue\n\
+      \  fi\n  # The entries that hold \"NOPASSWD\", as first:last line numbers,\n  # read as sudo reads them: a backslash\
+      \ followed only by blanks continues\n  # the entry, another backslash escapes the next character, a double quote\n \
+      \ # opens or closes a string in a Defaults entry (a command reads it as an\n  # ordinary character), and outside a string\
+      \ a # that starts no user or\n  # group ID begins a comment, which ends the entry at its line.\n  entries=$(awk 'function\
+      \ continues(line, defaults,  i, ch) {\n        for (i = 1; i <= length(line); i++) {\n          ch = substr(line, i,\
+      \ 1)\n          if (ch == \"\\\\\") {\n            if (substr(line, i + 1) ~ /^[ \\t]*$/)\n              return 1\n\
+      \            i++\n          } else if (ch == \"\\\"\" && defaults) {\n            q = !q\n          } else if (ch ==\
+      \ \"#\" && !q && substr(line, i + 1) !~ /^-?[0-9]/) {\n            return 0\n          }\n        }\n        return\
+      \ 0\n      }\n      {\n        if (c) { t = t \" \" $0 } else { s = NR; t = $0; q = 0; d = ($0 ~ /^[ \\t]*Defaults([\
+      \ \\t:@!>]|$)/) }\n        c = continues($0, d)\n        if (c) { sub(/\\\\[ \\t]*$/, \"\", t) } else { print s \":\"\
+      \ NR \":\" t }\n      } END { if (c) print s \":\" NR \":\" t }' \"$f\" |\n    grep -P '^\\d+:\\d+:(?!#).*[\\s,=):]NOPASSWD[\\\
+      s]*\\:' | cut -d: -f1,2)\n  if [ -z \"$entries\" ] ; then\n    continue\n  fi\n  # The copy sits beside the file, so\
+      \ visudo resolves relative includes.\n  tmp=$(mktemp \"$f.XXXXXX\")\n  cat \"$f\" > \"$tmp\"\n  for range in $entries;\
+      \ do\n    sed -i \"${range%:*},${range#*:}s/^/# /\" \"$tmp\"\n  done\n  if /usr/sbin/visudo -cf \"$tmp\" > /dev/null\
+      \ 2>&1; then\n    cat \"$tmp\" > \"$f\"\n    echo \"Commented out NOPASSWD in $f\"\n  else\n    echo \"Fail to validate\
+      \ $f with visudo\" >&2\n    rejected=1\n  fi\n  rm -f \"$tmp\"\ndone\nexit \"$rejected\"\n"
+    executable: /bin/bash
+  register: result_sudo_remove_config
+  changed_when: result_sudo_remove_config.stdout != ""
   when:
   - DISA_STIG_RHEL_08_010380 | bool
   - low_complexity | bool
@@ -1672,6 +1777,9 @@
   tags:
   - CCE-82197-5
   - DISA-STIG-RHEL-08-010380
+  - NIST-800-171-03.01.05
+  - NIST-800-171-03.01.06
+  - NIST-800-171-03.01.07
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-11
   - low_complexity
@@ -1681,41 +1789,28 @@
   - restrict_strategy
   - sudo_remove_nopasswd
 
-- name: Remove lines containing NOPASSWD from sudoers files
-  ansible.builtin.replace:
-    regexp: (^(?!#).*[\s]+NOPASSWD[\s]*\:.*$)
-    replace: '# \g<1>'
-    path: '{{ item.path }}'
-    validate: /usr/sbin/visudo -cf %s
-  with_items:
-  - path: /etc/sudoers
-  - '{{ sudoers.files }}'
-  when:
-  - DISA_STIG_RHEL_08_010380 | bool
-  - low_complexity | bool
-  - low_disruption | bool
-  - medium_severity | bool
-  - no_reboot_needed | bool
-  - restrict_strategy | bool
-  - sudo_remove_nopasswd | bool
-  - '"kernel-core" in ansible_facts.packages'
-  tags:
-  - CCE-82197-5
-  - DISA-STIG-RHEL-08-010380
-  - NIST-800-53-CM-6(a)
-  - NIST-800-53-IA-11
-  - low_complexity
-  - low_disruption
-  - medium_severity
-  - no_reboot_needed
-  - restrict_strategy
-  - sudo_remove_nopasswd
-
-- name: Find /etc/sudoers.d/ files
-  ansible.builtin.find:
-    paths:
-    - /etc/sudoers.d/
-  register: sudoers
+- name: Comment out the sudoers entries that hold NOPASSWD
+  ansible.builtin.shell:
+    cmd: "set -o pipefail\nrejected=0\nfor f in /etc/sudoers /etc/sudoers.d/* ; do\n  if [ ! -f \"$f\" ] ; then\n    continue\n\
+      \  fi\n  # The entries that hold \"NOPASSWD\", as first:last line numbers,\n  # read as sudo reads them: a backslash\
+      \ followed only by blanks continues\n  # the entry, another backslash escapes the next character, a double quote\n \
+      \ # opens or closes a string in a Defaults entry (a command reads it as an\n  # ordinary character), and outside a string\
+      \ a # that starts no user or\n  # group ID begins a comment, which ends the entry at its line.\n  entries=$(awk 'function\
+      \ continues(line, defaults,  i, ch) {\n        for (i = 1; i <= length(line); i++) {\n          ch = substr(line, i,\
+      \ 1)\n          if (ch == \"\\\\\") {\n            if (substr(line, i + 1) ~ /^[ \\t]*$/)\n              return 1\n\
+      \            i++\n          } else if (ch == \"\\\"\" && defaults) {\n            q = !q\n          } else if (ch ==\
+      \ \"#\" && !q && substr(line, i + 1) !~ /^-?[0-9]/) {\n            return 0\n          }\n        }\n        return\
+      \ 0\n      }\n      {\n        if (c) { t = t \" \" $0 } else { s = NR; t = $0; q = 0; d = ($0 ~ /^[ \\t]*Defaults([\
+      \ \\t:@!>]|$)/) }\n        c = continues($0, d)\n        if (c) { sub(/\\\\[ \\t]*$/, \"\", t) } else { print s \":\"\
+      \ NR \":\" t }\n      } END { if (c) print s \":\" NR \":\" t }' \"$f\" |\n    grep -P '^\\d+:\\d+:(?!#).*[\\s,=):]NOPASSWD[\\\
+      s]*\\:' | cut -d: -f1,2)\n  if [ -z \"$entries\" ] ; then\n    continue\n  fi\n  # The copy sits beside the file, so\
+      \ visudo resolves relative includes.\n  tmp=$(mktemp \"$f.XXXXXX\")\n  cat \"$f\" > \"$tmp\"\n  for range in $entries;\
+      \ do\n    sed -i \"${range%:*},${range#*:}s/^/# /\" \"$tmp\"\n  done\n  if /usr/sbin/visudo -cf \"$tmp\" > /dev/null\
+      \ 2>&1; then\n    cat \"$tmp\" > \"$f\"\n    echo \"Commented out NOPASSWD in $f\"\n  else\n    echo \"Fail to validate\
+      \ $f with visudo\" >&2\n    rejected=1\n  fi\n  rm -f \"$tmp\"\ndone\nexit \"$rejected\"\n"
+    executable: /bin/bash
+  register: result_sudo_remove_config
+  changed_when: result_sudo_remove_config.stdout != ""
   when:
   - low_complexity | bool
   - low_disruption | bool
@@ -1737,71 +1832,28 @@
   - restrict_strategy
   - sudo_require_authentication
 
-- name: Remove lines containing NOPASSWD from sudoers files
-  ansible.builtin.replace:
-    regexp: (^(?!#).*[\s]+NOPASSWD[\s]*\:.*$)
-    replace: '# \g<1>'
-    path: '{{ item.path }}'
-    validate: /usr/sbin/visudo -cf %s
-  with_items:
-  - path: /etc/sudoers
-  - '{{ sudoers.files }}'
-  when:
-  - low_complexity | bool
-  - low_disruption | bool
-  - medium_severity | bool
-  - no_reboot_needed | bool
-  - restrict_strategy | bool
-  - sudo_require_authentication | bool
-  - '"kernel-core" in ansible_facts.packages'
-  tags:
-  - CCE-82279-1
-  - NIST-800-53-CM-6(a)
-  - NIST-800-53-IA-11
-  - PCI-DSSv4-2.2
-  - PCI-DSSv4-2.2.6
-  - low_complexity
-  - low_disruption
-  - medium_severity
-  - no_reboot_needed
-  - restrict_strategy
-  - sudo_require_authentication
-
-- name: Find /etc/sudoers.d/ files
-  ansible.builtin.find:
-    paths:
-    - /etc/sudoers.d/
-  register: sudoers
-  when:
-  - low_complexity | bool
-  - low_disruption | bool
-  - medium_severity | bool
-  - no_reboot_needed | bool
-  - restrict_strategy | bool
-  - sudo_require_authentication | bool
-  - '"kernel-core" in ansible_facts.packages'
-  tags:
-  - CCE-82279-1
-  - NIST-800-53-CM-6(a)
-  - NIST-800-53-IA-11
-  - PCI-DSSv4-2.2
-  - PCI-DSSv4-2.2.6
-  - low_complexity
-  - low_disruption
-  - medium_severity
-  - no_reboot_needed
-  - restrict_strategy
-  - sudo_require_authentication
-
-- name: Remove lines containing !authenticate from sudoers files
-  ansible.builtin.replace:
-    regexp: (^(?!#).*[\s]+\!authenticate.*$)
-    replace: '# \g<1>'
-    path: '{{ item.path }}'
-    validate: /usr/sbin/visudo -cf %s
-  with_items:
-  - path: /etc/sudoers
-  - '{{ sudoers.files }}'
+- name: Comment out the sudoers entries that hold !authenticate
+  ansible.builtin.shell:
+    cmd: "set -o pipefail\nrejected=0\nfor f in /etc/sudoers /etc/sudoers.d/* ; do\n  if [ ! -f \"$f\" ] ; then\n    continue\n\
+      \  fi\n  # The entries that hold \"!authenticate\", as first:last line numbers,\n  # read as sudo reads them: a backslash\
+      \ followed only by blanks continues\n  # the entry, another backslash escapes the next character, a double quote\n \
+      \ # opens or closes a string in a Defaults entry (a command reads it as an\n  # ordinary character), and outside a string\
+      \ a # that starts no user or\n  # group ID begins a comment, which ends the entry at its line.\n  entries=$(awk 'function\
+      \ continues(line, defaults,  i, ch) {\n        for (i = 1; i <= length(line); i++) {\n          ch = substr(line, i,\
+      \ 1)\n          if (ch == \"\\\\\") {\n            if (substr(line, i + 1) ~ /^[ \\t]*$/)\n              return 1\n\
+      \            i++\n          } else if (ch == \"\\\"\" && defaults) {\n            q = !q\n          } else if (ch ==\
+      \ \"#\" && !q && substr(line, i + 1) !~ /^-?[0-9]/) {\n            return 0\n          }\n        }\n        return\
+      \ 0\n      }\n      {\n        if (c) { t = t \" \" $0 } else { s = NR; t = $0; q = 0; d = ($0 ~ /^[ \\t]*Defaults([\
+      \ \\t:@!>]|$)/) }\n        c = continues($0, d)\n        if (c) { sub(/\\\\[ \\t]*$/, \"\", t) } else { print s \":\"\
+      \ NR \":\" t }\n      } END { if (c) print s \":\" NR \":\" t }' \"$f\" |\n    grep -P '^\\d+:\\d+:(?!#).*[\\s,=):]\\\
+      !authenticate' | cut -d: -f1,2)\n  if [ -z \"$entries\" ] ; then\n    continue\n  fi\n  # The copy sits beside the file,\
+      \ so visudo resolves relative includes.\n  tmp=$(mktemp \"$f.XXXXXX\")\n  cat \"$f\" > \"$tmp\"\n  for range in $entries;\
+      \ do\n    sed -i \"${range%:*},${range#*:}s/^/# /\" \"$tmp\"\n  done\n  if /usr/sbin/visudo -cf \"$tmp\" > /dev/null\
+      \ 2>&1; then\n    cat \"$tmp\" > \"$f\"\n    echo \"Commented out !authenticate in $f\"\n  else\n    echo \"Fail to\
+      \ validate $f with visudo\" >&2\n    rejected=1\n  fi\n  rm -f \"$tmp\"\ndone\nexit \"$rejected\"\n"
+    executable: /bin/bash
+  register: result_sudo_remove_config
+  changed_when: result_sudo_remove_config.stdout != ""
   when:
   - low_complexity | bool
   - low_disruption | bool
@@ -1871,7 +1923,7 @@
   tags:
   - CCE-80790-9
   - CJIS-5.10.4.1
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-11(a)
   - NIST-800-53-CM-11(b)
   - NIST-800-53-CM-5(3)
@@ -1923,7 +1975,6 @@
   tags:
   - CCE-80791-7
   - DISA-STIG-RHEL-08-010371
-  - NIST-800-171-3.4.8
   - NIST-800-53-CM-11(a)
   - NIST-800-53-CM-11(b)
   - NIST-800-53-CM-5(3)
@@ -1949,7 +2000,7 @@
   tags:
   - CCE-80792-5
   - CJIS-5.10.4.1
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-11(a)
   - NIST-800-53-CM-11(b)
   - NIST-800-53-CM-5(3)
@@ -1983,6 +2034,8 @@
     option: gpgcheck
     value: '1'
     no_extra_spaces: true
+    create: false
+    owner: root
   loop: '{{ repo_grep_results.stdout |regex_findall( ''(.+\.repo):\[(.+)\]\n?'' ) if repo_grep_results is not skipped else
     [] }}'
   when:
@@ -1996,7 +2049,7 @@
   tags:
   - CCE-80792-5
   - CJIS-5.10.4.1
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-11(a)
   - NIST-800-53-CM-11(b)
   - NIST-800-53-CM-5(3)
@@ -2025,7 +2078,7 @@
   - CCE-80795-8
   - CJIS-5.10.4.1
   - DISA-STIG-RHEL-08-010019
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-5(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-12
@@ -2059,7 +2112,7 @@
   - CCE-80795-8
   - CJIS-5.10.4.1
   - DISA-STIG-RHEL-08-010019
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-5(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-12
@@ -2091,7 +2144,7 @@
   - CCE-80795-8
   - CJIS-5.10.4.1
   - DISA-STIG-RHEL-08-010019
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-5(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-12
@@ -2124,7 +2177,7 @@
   - CCE-80795-8
   - CJIS-5.10.4.1
   - DISA-STIG-RHEL-08-010019
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-5(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-12
@@ -2150,6 +2203,7 @@
 
 - name: 'Ensure Red Hat GPG Key Installed: Import RedHat GPG key'
   ansible.builtin.command: rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+  changed_when: true
   when:
   - DISA_STIG_RHEL_08_010019 | bool
   - ensure_redhat_gpgkey_installed | bool
@@ -2166,7 +2220,7 @@
   - CCE-80795-8
   - CJIS-5.10.4.1
   - DISA-STIG-RHEL-08-010019
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-5(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-12
@@ -2200,6 +2254,8 @@
   tags:
   - CCE-88248-0
   - DISA-STIG-needed_rules
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-AC-3
   - PCI-DSSv4-8.3
   - PCI-DSSv4-8.3.4
@@ -2229,6 +2285,8 @@
   tags:
   - CCE-88248-0
   - DISA-STIG-needed_rules
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-AC-3
   - PCI-DSSv4-8.3
   - PCI-DSSv4-8.3.4
@@ -2259,6 +2317,8 @@
   tags:
   - CCE-88248-0
   - DISA-STIG-needed_rules
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-AC-3
   - PCI-DSSv4-8.3
   - PCI-DSSv4-8.3.4
@@ -2288,6 +2348,8 @@
   tags:
   - CCE-88248-0
   - DISA-STIG-needed_rules
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-AC-3
   - PCI-DSSv4-8.3
   - PCI-DSSv4-8.3.4
@@ -2301,6 +2363,7 @@
 - name: Enable authselect - Force authselect Profile Selection
   ansible.builtin.command:
     cmd: authselect select --force "{{ var_authselect_profile }}"
+  changed_when: true
   when:
   - DISA_STIG_needed_rules | bool
   - configure_strategy | bool
@@ -2316,6 +2379,8 @@
   tags:
   - CCE-88248-0
   - DISA-STIG-needed_rules
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-AC-3
   - PCI-DSSv4-8.3
   - PCI-DSSv4-8.3.4
@@ -2344,7 +2409,7 @@
   - CCE-80667-9
   - CJIS-5.5.3
   - DISA-STIG-RHEL-08-020011
-  - NIST-800-171-3.1.8
+  - NIST-800-171-03.01.08
   - NIST-800-53-AC-7(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.6
@@ -2380,22 +2445,28 @@
       - authselect integrity check passed
   - name: Lock Accounts After Failed Password Attempts - Get authselect current features
     ansible.builtin.shell:
-      cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+      cmd: 'set -o pipefail
+
+        authselect current | tail -n+3 | awk ''{ print $2 }'''
+      executable: /bin/bash
     register: result_authselect_features
     changed_when: false
     check_mode: false
+    failed_when: false
     when:
     - result_authselect_check_cmd is success
   - name: Lock Accounts After Failed Password Attempts - Ensure "with-faillock" feature is enabled using authselect tool
     ansible.builtin.command:
       cmd: authselect enable-feature with-faillock
     register: result_authselect_enable_feature_cmd
+    changed_when: true
     when:
     - result_authselect_check_cmd is success
     - result_authselect_features.stdout is not search("with-faillock")
   - name: Lock Accounts After Failed Password Attempts - Ensure authselect changes are applied
     ansible.builtin.command:
       cmd: authselect apply-changes -b
+    changed_when: true
     when:
     - result_authselect_enable_feature_cmd is not skipped
     - result_authselect_enable_feature_cmd is success
@@ -2414,7 +2485,7 @@
   - CCE-80667-9
   - CJIS-5.5.3
   - DISA-STIG-RHEL-08-020011
-  - NIST-800-171-3.1.8
+  - NIST-800-171-03.01.08
   - NIST-800-53-AC-7(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.6
@@ -2485,7 +2556,7 @@
   - CCE-80667-9
   - CJIS-5.5.3
   - DISA-STIG-RHEL-08-020011
-  - NIST-800-171-3.1.8
+  - NIST-800-171-03.01.08
   - NIST-800-53-AC-7(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.6
@@ -2516,7 +2587,7 @@
   - CCE-80667-9
   - CJIS-5.5.3
   - DISA-STIG-RHEL-08-020011
-  - NIST-800-171-3.1.8
+  - NIST-800-171-03.01.08
   - NIST-800-53-AC-7(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.6
@@ -2550,7 +2621,7 @@
   - CCE-80667-9
   - CJIS-5.5.3
   - DISA-STIG-RHEL-08-020011
-  - NIST-800-171-3.1.8
+  - NIST-800-171-03.01.08
   - NIST-800-53-AC-7(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.6
@@ -2602,7 +2673,10 @@
           - authselect integrity check passed
       - name: Lock Accounts After Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -2624,10 +2698,14 @@
       - name: Lock Accounts After Failed Password Attempts - Get authselect current features to also enable them in the custom
           profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -2642,6 +2720,7 @@
       - name: Lock Accounts After Failed Password Attempts - Create an authselect custom profile based on the current profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -2650,6 +2729,7 @@
       - name: Lock Accounts After Failed Password Attempts - Create an authselect custom profile based on sssd profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -2658,36 +2738,29 @@
       - name: Lock Accounts After Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Lock Accounts After Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Lock Accounts After Failed Password Attempts - Ensure the authselect custom profile and features are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Lock Accounts After Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Lock Accounts After Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Lock Accounts After Failed Password Attempts - Change the PAM file to be edited according to the custom authselect
           profile
         ansible.builtin.set_fact:
@@ -2716,6 +2789,7 @@
     - name: Lock Accounts After Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -2758,7 +2832,10 @@
           - authselect integrity check passed
       - name: Lock Accounts After Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -2780,10 +2857,14 @@
       - name: Lock Accounts After Failed Password Attempts - Get authselect current features to also enable them in the custom
           profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -2798,6 +2879,7 @@
       - name: Lock Accounts After Failed Password Attempts - Create an authselect custom profile based on the current profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -2806,6 +2888,7 @@
       - name: Lock Accounts After Failed Password Attempts - Create an authselect custom profile based on sssd profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -2814,36 +2897,29 @@
       - name: Lock Accounts After Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Lock Accounts After Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Lock Accounts After Failed Password Attempts - Ensure the authselect custom profile and features are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Lock Accounts After Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Lock Accounts After Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Lock Accounts After Failed Password Attempts - Change the PAM file to be edited according to the custom authselect
           profile
         ansible.builtin.set_fact:
@@ -2872,6 +2948,7 @@
     - name: Lock Accounts After Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -2892,7 +2969,7 @@
   - CCE-80667-9
   - CJIS-5.5.3
   - DISA-STIG-RHEL-08-020011
-  - NIST-800-171-3.1.8
+  - NIST-800-171-03.01.08
   - NIST-800-53-AC-7(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.6
@@ -2983,7 +3060,7 @@
   - CCE-80667-9
   - CJIS-5.5.3
   - DISA-STIG-RHEL-08-020011
-  - NIST-800-171-3.1.8
+  - NIST-800-171-03.01.08
   - NIST-800-53-AC-7(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.6
@@ -3048,10 +3125,14 @@
       - authselect integrity check passed
   - name: Configure the root Account for Failed Password Attempts - Get authselect current features
     ansible.builtin.shell:
-      cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+      cmd: 'set -o pipefail
+
+        authselect current | tail -n+3 | awk ''{ print $2 }'''
+      executable: /bin/bash
     register: result_authselect_features
     changed_when: false
     check_mode: false
+    failed_when: false
     when:
     - result_authselect_check_cmd is success
   - name: Configure the root Account for Failed Password Attempts - Ensure "with-faillock" feature is enabled using authselect
@@ -3059,12 +3140,14 @@
     ansible.builtin.command:
       cmd: authselect enable-feature with-faillock
     register: result_authselect_enable_feature_cmd
+    changed_when: true
     when:
     - result_authselect_check_cmd is success
     - result_authselect_features.stdout is not search("with-faillock")
   - name: Configure the root Account for Failed Password Attempts - Ensure authselect changes are applied
     ansible.builtin.command:
       cmd: authselect apply-changes -b
+    changed_when: true
     when:
     - result_authselect_enable_feature_cmd is not skipped
     - result_authselect_enable_feature_cmd is success
@@ -3262,7 +3345,10 @@
           - authselect integrity check passed
       - name: Configure the root Account for Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -3285,10 +3371,14 @@
       - name: Configure the root Account for Failed Password Attempts - Get authselect current features to also enable them
           in the custom profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -3305,6 +3395,7 @@
           profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -3314,6 +3405,7 @@
           profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -3322,36 +3414,30 @@
       - name: Configure the root Account for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Configure the root Account for Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Configure the root Account for Failed Password Attempts - Ensure the authselect custom profile and features
+          are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Configure the root Account for Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Configure the root Account for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Configure the root Account for Failed Password Attempts - Change the PAM file to be edited according to the
           custom authselect profile
         ansible.builtin.set_fact:
@@ -3380,6 +3466,7 @@
     - name: Configure the root Account for Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -3424,7 +3511,10 @@
           - authselect integrity check passed
       - name: Configure the root Account for Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -3447,10 +3537,14 @@
       - name: Configure the root Account for Failed Password Attempts - Get authselect current features to also enable them
           in the custom profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -3467,6 +3561,7 @@
           profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -3476,6 +3571,7 @@
           profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -3484,36 +3580,30 @@
       - name: Configure the root Account for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Configure the root Account for Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Configure the root Account for Failed Password Attempts - Ensure the authselect custom profile and features
+          are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Configure the root Account for Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Configure the root Account for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Configure the root Account for Failed Password Attempts - Change the PAM file to be edited according to the
           custom authselect profile
         ansible.builtin.set_fact:
@@ -3542,6 +3632,7 @@
     - name: Configure the root Account for Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -3687,10 +3778,14 @@
       - authselect integrity check passed
   - name: Set Interval For Counting Failed Password Attempts - Get authselect current features
     ansible.builtin.shell:
-      cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+      cmd: 'set -o pipefail
+
+        authselect current | tail -n+3 | awk ''{ print $2 }'''
+      executable: /bin/bash
     register: result_authselect_features
     changed_when: false
     check_mode: false
+    failed_when: false
     when:
     - result_authselect_check_cmd is success
   - name: Set Interval For Counting Failed Password Attempts - Ensure "with-faillock" feature is enabled using authselect
@@ -3698,12 +3793,14 @@
     ansible.builtin.command:
       cmd: authselect enable-feature with-faillock
     register: result_authselect_enable_feature_cmd
+    changed_when: true
     when:
     - result_authselect_check_cmd is success
     - result_authselect_features.stdout is not search("with-faillock")
   - name: Set Interval For Counting Failed Password Attempts - Ensure authselect changes are applied
     ansible.builtin.command:
       cmd: authselect apply-changes -b
+    changed_when: true
     when:
     - result_authselect_enable_feature_cmd is not skipped
     - result_authselect_enable_feature_cmd is success
@@ -3901,7 +3998,10 @@
           - authselect integrity check passed
       - name: Set Interval For Counting Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -3923,10 +4023,14 @@
       - name: Set Interval For Counting Failed Password Attempts - Get authselect current features to also enable them in
           the custom profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -3943,6 +4047,7 @@
           profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -3951,6 +4056,7 @@
       - name: Set Interval For Counting Failed Password Attempts - Create an authselect custom profile based on sssd profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -3959,36 +4065,29 @@
       - name: Set Interval For Counting Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Interval For Counting Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Set Interval For Counting Failed Password Attempts - Ensure the authselect custom profile and features are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Interval For Counting Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Set Interval For Counting Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Set Interval For Counting Failed Password Attempts - Change the PAM file to be edited according to the custom
           authselect profile
         ansible.builtin.set_fact:
@@ -4017,6 +4116,7 @@
     - name: Set Interval For Counting Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -4061,7 +4161,10 @@
           - authselect integrity check passed
       - name: Set Interval For Counting Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -4083,10 +4186,14 @@
       - name: Set Interval For Counting Failed Password Attempts - Get authselect current features to also enable them in
           the custom profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -4103,6 +4210,7 @@
           profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -4111,6 +4219,7 @@
       - name: Set Interval For Counting Failed Password Attempts - Create an authselect custom profile based on sssd profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -4119,36 +4228,29 @@
       - name: Set Interval For Counting Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Interval For Counting Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Set Interval For Counting Failed Password Attempts - Ensure the authselect custom profile and features are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Interval For Counting Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Set Interval For Counting Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Set Interval For Counting Failed Password Attempts - Change the PAM file to be edited according to the custom
           authselect profile
         ansible.builtin.set_fact:
@@ -4177,6 +4279,7 @@
     - name: Set Interval For Counting Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -4315,7 +4418,6 @@
   - CJIS-5.5.3
   - DISA-STIG-RHEL-08-020014
   - DISA-STIG-RHEL-08-020015
-  - NIST-800-171-3.1.8
   - NIST-800-53-AC-7(b)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.7
@@ -4351,22 +4453,28 @@
       - authselect integrity check passed
   - name: Set Lockout Time for Failed Password Attempts - Get authselect current features
     ansible.builtin.shell:
-      cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+      cmd: 'set -o pipefail
+
+        authselect current | tail -n+3 | awk ''{ print $2 }'''
+      executable: /bin/bash
     register: result_authselect_features
     changed_when: false
     check_mode: false
+    failed_when: false
     when:
     - result_authselect_check_cmd is success
   - name: Set Lockout Time for Failed Password Attempts - Ensure "with-faillock" feature is enabled using authselect tool
     ansible.builtin.command:
       cmd: authselect enable-feature with-faillock
     register: result_authselect_enable_feature_cmd
+    changed_when: true
     when:
     - result_authselect_check_cmd is success
     - result_authselect_features.stdout is not search("with-faillock")
   - name: Set Lockout Time for Failed Password Attempts - Ensure authselect changes are applied
     ansible.builtin.command:
       cmd: authselect apply-changes -b
+    changed_when: true
     when:
     - result_authselect_enable_feature_cmd is not skipped
     - result_authselect_enable_feature_cmd is success
@@ -4387,7 +4495,6 @@
   - CJIS-5.5.3
   - DISA-STIG-RHEL-08-020014
   - DISA-STIG-RHEL-08-020015
-  - NIST-800-171-3.1.8
   - NIST-800-53-AC-7(b)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.7
@@ -4460,7 +4567,6 @@
   - CJIS-5.5.3
   - DISA-STIG-RHEL-08-020014
   - DISA-STIG-RHEL-08-020015
-  - NIST-800-171-3.1.8
   - NIST-800-53-AC-7(b)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.7
@@ -4493,7 +4599,6 @@
   - CJIS-5.5.3
   - DISA-STIG-RHEL-08-020014
   - DISA-STIG-RHEL-08-020015
-  - NIST-800-171-3.1.8
   - NIST-800-53-AC-7(b)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.7
@@ -4529,7 +4634,6 @@
   - CJIS-5.5.3
   - DISA-STIG-RHEL-08-020014
   - DISA-STIG-RHEL-08-020015
-  - NIST-800-171-3.1.8
   - NIST-800-53-AC-7(b)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.7
@@ -4582,7 +4686,10 @@
           - authselect integrity check passed
       - name: Set Lockout Time for Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -4604,10 +4711,14 @@
       - name: Set Lockout Time for Failed Password Attempts - Get authselect current features to also enable them in the custom
           profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -4622,6 +4733,7 @@
       - name: Set Lockout Time for Failed Password Attempts - Create an authselect custom profile based on the current profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -4630,6 +4742,7 @@
       - name: Set Lockout Time for Failed Password Attempts - Create an authselect custom profile based on sssd profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -4638,36 +4751,29 @@
       - name: Set Lockout Time for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Lockout Time for Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Set Lockout Time for Failed Password Attempts - Ensure the authselect custom profile and features are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Lockout Time for Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Set Lockout Time for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Set Lockout Time for Failed Password Attempts - Change the PAM file to be edited according to the custom authselect
           profile
         ansible.builtin.set_fact:
@@ -4696,6 +4802,7 @@
     - name: Set Lockout Time for Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -4739,7 +4846,10 @@
           - authselect integrity check passed
       - name: Set Lockout Time for Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -4761,10 +4871,14 @@
       - name: Set Lockout Time for Failed Password Attempts - Get authselect current features to also enable them in the custom
           profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -4779,6 +4893,7 @@
       - name: Set Lockout Time for Failed Password Attempts - Create an authselect custom profile based on the current profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -4787,6 +4902,7 @@
       - name: Set Lockout Time for Failed Password Attempts - Create an authselect custom profile based on sssd profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -4795,36 +4911,29 @@
       - name: Set Lockout Time for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Lockout Time for Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Set Lockout Time for Failed Password Attempts - Ensure the authselect custom profile and features are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Lockout Time for Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Set Lockout Time for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Set Lockout Time for Failed Password Attempts - Change the PAM file to be edited according to the custom authselect
           profile
         ansible.builtin.set_fact:
@@ -4853,6 +4962,7 @@
     - name: Set Lockout Time for Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -4875,7 +4985,6 @@
   - CJIS-5.5.3
   - DISA-STIG-RHEL-08-020014
   - DISA-STIG-RHEL-08-020015
-  - NIST-800-171-3.1.8
   - NIST-800-53-AC-7(b)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.7
@@ -4968,7 +5077,6 @@
   - CJIS-5.5.3
   - DISA-STIG-RHEL-08-020014
   - DISA-STIG-RHEL-08-020015
-  - NIST-800-171-3.1.8
   - NIST-800-53-AC-7(b)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.7
@@ -5000,6 +5108,11 @@
   - CCE-80656-2
   - CJIS-5.6.2.1.1
   - DISA-STIG-RHEL-08-020230
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(a)
   - NIST-800-53-IA-5(4)
@@ -5034,6 +5147,11 @@
   - CCE-80656-2
   - CJIS-5.6.2.1.1
   - DISA-STIG-RHEL-08-020230
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(a)
   - NIST-800-53-IA-5(4)
@@ -5069,6 +5187,11 @@
   - CCE-80656-2
   - CJIS-5.6.2.1.1
   - DISA-STIG-RHEL-08-020230
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(a)
   - NIST-800-53-IA-5(4)
@@ -5105,8 +5228,6 @@
   tags:
   - CCE-82186-8
   - DISA-STIG-RHEL-08-010152
-  - NIST-800-171-3.1.1
-  - NIST-800-171-3.4.5
   - NIST-800-53-AC-3
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-2
@@ -5135,8 +5256,6 @@
   tags:
   - CCE-80855-0
   - DISA-STIG-RHEL-08-010151
-  - NIST-800-171-3.1.1
-  - NIST-800-171-3.4.5
   - NIST-800-53-AC-3
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-2
@@ -5163,8 +5282,6 @@
   tags:
   - CCE-80855-0
   - DISA-STIG-RHEL-08-010151
-  - NIST-800-171-3.1.1
-  - NIST-800-171-3.4.5
   - NIST-800-53-AC-3
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-2
@@ -5192,8 +5309,6 @@
   tags:
   - CCE-80855-0
   - DISA-STIG-RHEL-08-010151
-  - NIST-800-171-3.1.1
-  - NIST-800-171-3.4.5
   - NIST-800-53-AC-3
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-2
@@ -5212,6 +5327,7 @@
     values:
     - ''
     - -/usr/lib/systemd/systemd-sulogin-shell rescue
+    mode: '0644'
   loop: '{{ rescue_service_remediation_target_file }}'
   when:
   - DISA_STIG_RHEL_08_010151 | bool
@@ -5225,8 +5341,6 @@
   tags:
   - CCE-80855-0
   - DISA-STIG-RHEL-08-010151
-  - NIST-800-171-3.1.1
-  - NIST-800-171-3.4.5
   - NIST-800-53-AC-3
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-2
@@ -5258,7 +5372,12 @@
   - CCE-80647-1
   - CJIS-5.6.2.1
   - DISA-STIG-RHEL-08-020200
-  - NIST-800-171-3.5.6
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(d)
   - NIST-800-53-IA-5(f)
@@ -5293,7 +5412,6 @@
   - CCE-80648-9
   - CJIS-5.6.2.1.1
   - DISA-STIG-RHEL-08-020190
-  - NIST-800-171-3.5.8
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(d)
   - NIST-800-53-IA-5(f)
@@ -5323,7 +5441,11 @@
   - '"shadow-utils" in ansible_facts.packages'
   tags:
   - CCE-80671-1
-  - NIST-800-171-3.5.8
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(d)
   - NIST-800-53-IA-5(f)
@@ -5356,8 +5478,8 @@
   - CJIS-5.5.2
   - DISA-STIG-RHEL-08-020331
   - DISA-STIG-RHEL-08-020332
-  - NIST-800-171-3.1.1
-  - NIST-800-171-3.1.5
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(a)
   - NIST-800-53-IA-5(c)
@@ -5394,22 +5516,28 @@
       - authselect integrity check passed
   - name: Prevent Login to Accounts With Empty Password - Get authselect current features
     ansible.builtin.shell:
-      cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+      cmd: 'set -o pipefail
+
+        authselect current | tail -n+3 | awk ''{ print $2 }'''
+      executable: /bin/bash
     register: result_authselect_features
     changed_when: false
     check_mode: false
+    failed_when: false
     when:
     - result_authselect_check_cmd is success
   - name: Prevent Login to Accounts With Empty Password - Ensure "without-nullok" feature is enabled using authselect tool
     ansible.builtin.command:
       cmd: authselect enable-feature without-nullok
     register: result_authselect_enable_feature_cmd
+    changed_when: true
     when:
     - result_authselect_check_cmd is success
     - result_authselect_features.stdout is not search("without-nullok")
   - name: Prevent Login to Accounts With Empty Password - Ensure authselect changes are applied
     ansible.builtin.command:
       cmd: authselect apply-changes -b
+    changed_when: true
     when:
     - result_authselect_enable_feature_cmd is not skipped
     - result_authselect_enable_feature_cmd is success
@@ -5429,8 +5557,8 @@
   - CJIS-5.5.2
   - DISA-STIG-RHEL-08-020331
   - DISA-STIG-RHEL-08-020332
-  - NIST-800-171-3.1.1
-  - NIST-800-171-3.1.5
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(a)
   - NIST-800-53-IA-5(c)
@@ -5467,8 +5595,8 @@
   - CJIS-5.5.2
   - DISA-STIG-RHEL-08-020331
   - DISA-STIG-RHEL-08-020332
-  - NIST-800-171-3.1.1
-  - NIST-800-171-3.1.5
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(a)
   - NIST-800-53-IA-5(c)
@@ -5498,8 +5626,7 @@
   tags:
   - CCE-80649-7
   - DISA-STIG-RHEL-08-040200
-  - NIST-800-171-3.1.1
-  - NIST-800-171-3.1.5
+  - NIST-800-171-03.15.01
   - NIST-800-53-AC-6(5)
   - NIST-800-53-IA-2
   - NIST-800-53-IA-4(b)
@@ -5515,6 +5642,7 @@
 
 - name: Lock the password of the user accounts other than root with uid 0
   ansible.builtin.command: passwd -l {{ item.key }}
+  changed_when: true
   loop: '{{ getent_passwd | dict2items | rejectattr(''key'', ''equalto'', ''root'') | list }}'
   when:
   - DISA_STIG_RHEL_08_040200 | bool
@@ -5529,8 +5657,7 @@
   tags:
   - CCE-80649-7
   - DISA-STIG-RHEL-08-040200
-  - NIST-800-171-3.1.1
-  - NIST-800-171-3.1.5
+  - NIST-800-171-03.15.01
   - NIST-800-53-AC-6(5)
   - NIST-800-53-IA-2
   - NIST-800-53-IA-4(b)
@@ -5558,6 +5685,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-80843-6
+  - NIST-800-171-03.01.01
   - NIST-800-53-AC-6
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-6(b)
@@ -5584,6 +5712,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-80843-6
+  - NIST-800-171-03.01.01
   - NIST-800-53-AC-6
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-6(b)
@@ -5615,6 +5744,7 @@
   - item.value[5] not in ['/sbin/shutdown', '/sbin/halt', '/bin/sync']
   tags:
   - CCE-80843-6
+  - NIST-800-171-03.01.01
   - NIST-800-53-AC-6
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-6(b)
@@ -5759,7 +5889,7 @@
   - rsyslog_cron_logging
 
 - name: Ensure cron Is Logging To Rsyslog - Remove *.* entries pointing to /var/log/cron from rsyslog.d/*.conf
-  ansible.builtin.shell: find /etc/rsyslog.d -type f -name "*.conf" -exec sed -i '\|^\s*\*\.\*\s\+/var/log/cron\s*$|d' {}
+  ansible.builtin.shell: find /etc/rsyslog.d -type f -name "*.conf" -exec sed -i '\#^\s*\*\.\*\s\+/var/log/cron\s*$#d' {}
     +
   changed_when: true
   when:
@@ -5928,6 +6058,7 @@
       path: /etc/rsyslog.conf
       create: false
       regexp: (?i)^\s*{{ "cron.*"| regex_escape }}
+      mode: '0644'
       state: absent
   - name: Check if /etc/rsyslog.d exists
     ansible.builtin.stat:
@@ -5946,6 +6077,7 @@
       path: '{{ item.path }}'
       create: false
       regexp: (?i)^\s*{{ "cron.*"| regex_escape }}
+      mode: '0644'
       state: absent
     with_items: '{{ _etc_rsyslog_d_has_parameter.files | default([]) }}'
     when: _etc_rsyslog_d_has_parameter.matched > 0
@@ -5954,6 +6086,7 @@
       path: /etc/rsyslog.d/cron.conf
       create: true
       regexp: (?i)^\s*{{ "cron.*"| regex_escape }}
+      mode: '0644'
       line: cron.* /var/log/cron
       state: present
   when:
@@ -6019,6 +6152,10 @@
   - '"rsyslog" in ansible_facts.packages'
   tags:
   - CCE-80860-0
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6051,6 +6188,10 @@
   - '"rsyslog" in ansible_facts.packages'
   tags:
   - CCE-80860-0
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6084,6 +6225,10 @@
   - '"rsyslog" in ansible_facts.packages'
   tags:
   - CCE-80860-0
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6112,6 +6257,10 @@
   - rsyslog_old_inc is not skipped and rsyslog_new_inc is not skipped
   tags:
   - CCE-80860-0
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6147,6 +6296,10 @@
   changed_when: false
   tags:
   - CCE-80860-0
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6185,6 +6338,10 @@
   - rsyslog_config_files is not skipped
   tags:
   - CCE-80860-0
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6227,6 +6384,10 @@
   - rsyslog_config_files is not skipped
   tags:
   - CCE-80860-0
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6255,6 +6416,10 @@
   - '"rsyslog" in ansible_facts.packages'
   tags:
   - CCE-80860-0
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6286,6 +6451,10 @@
   - '"rsyslog" in ansible_facts.packages'
   tags:
   - CCE-80860-0
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6313,6 +6482,10 @@
   - '"rsyslog" in ansible_facts.packages'
   tags:
   - CCE-80861-8
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6345,6 +6518,10 @@
   - '"rsyslog" in ansible_facts.packages'
   tags:
   - CCE-80861-8
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6378,6 +6555,10 @@
   - '"rsyslog" in ansible_facts.packages'
   tags:
   - CCE-80861-8
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6406,6 +6587,10 @@
   - rsyslog_old_inc is not skipped and rsyslog_new_inc is not skipped
   tags:
   - CCE-80861-8
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6441,6 +6626,10 @@
   changed_when: false
   tags:
   - CCE-80861-8
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6479,6 +6668,10 @@
   - rsyslog_config_files is not skipped
   tags:
   - CCE-80861-8
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6521,6 +6714,10 @@
   - rsyslog_config_files is not skipped
   tags:
   - CCE-80861-8
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6549,6 +6746,10 @@
   - '"rsyslog" in ansible_facts.packages'
   tags:
   - CCE-80861-8
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6580,6 +6781,10 @@
   - '"rsyslog" in ansible_facts.packages'
   tags:
   - CCE-80861-8
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6607,6 +6812,10 @@
   - '"rsyslog" in ansible_facts.packages'
   tags:
   - CCE-80862-6
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6639,6 +6848,10 @@
   - '"rsyslog" in ansible_facts.packages'
   tags:
   - CCE-80862-6
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6672,6 +6885,10 @@
   - '"rsyslog" in ansible_facts.packages'
   tags:
   - CCE-80862-6
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6700,6 +6917,10 @@
   - rsyslog_old_inc is not skipped and rsyslog_new_inc is not skipped
   tags:
   - CCE-80862-6
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6735,6 +6956,10 @@
   changed_when: false
   tags:
   - CCE-80862-6
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6773,6 +6998,10 @@
   - rsyslog_config_files is not skipped
   tags:
   - CCE-80862-6
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6815,6 +7044,10 @@
   - rsyslog_config_files is not skipped
   tags:
   - CCE-80862-6
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6843,6 +7076,10 @@
   - '"rsyslog" in ansible_facts.packages'
   tags:
   - CCE-80862-6
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6874,6 +7111,10 @@
   - '"rsyslog" in ansible_facts.packages'
   tags:
   - CCE-80862-6
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.5.1
@@ -6901,6 +7142,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-84275-7
+  - NIST-800-171-03.03.01
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -6928,6 +7170,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-84275-7
+  - NIST-800-171-03.03.01
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -6955,6 +7198,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-84275-7
+  - NIST-800-171-03.03.01
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -6980,6 +7224,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-84275-7
+  - NIST-800-171-03.03.01
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -7009,6 +7254,7 @@
   - rsyslog_legacy_remote_listen_files | length > 0
   tags:
   - CCE-84275-7
+  - NIST-800-171-03.03.01
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -7033,6 +7279,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-84275-7
+  - NIST-800-171-03.03.01
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -7060,6 +7307,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-84275-7
+  - NIST-800-171-03.03.01
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -7087,6 +7335,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-84275-7
+  - NIST-800-171-03.03.01
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -7112,6 +7361,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-84275-7
+  - NIST-800-171-03.03.01
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -7141,6 +7391,7 @@
   - rsyslog_rainer_remote_listen_files | length > 0
   tags:
   - CCE-84275-7
+  - NIST-800-171-03.03.01
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -7167,6 +7418,7 @@
   - rsyslog_listen_legacy_comment is changed or rsyslog_listen_rainer_comment is changed
   tags:
   - CCE-84275-7
+  - NIST-800-171-03.03.01
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -7486,7 +7738,6 @@
   - '"polkit" in ansible_facts.packages'
   tags:
   - CCE-82179-3
-  - NIST-800-171-3.1.16
   - NIST-800-53-AC-18(4)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-1.2
@@ -7502,6 +7753,7 @@
   ansible.builtin.command:
     cmd: ip -o link show
   register: network_interfaces
+  changed_when: false
   when:
   - DISA_STIG_RHEL_08_040330 | bool
   - low_complexity | bool
@@ -7531,6 +7783,7 @@
 - name: Ensure System is Not Acting as a Network Sniffer - Disable promiscuous mode
   ansible.builtin.command:
     cmd: ip link set dev {{ (item.split(':')[1] | trim).split('@')[0] }} multicast off promisc off
+  changed_when: true
   loop: '{{ network_interfaces.stdout_lines }}'
   when:
   - DISA_STIG_RHEL_08_040330 | bool
@@ -7561,6 +7814,7 @@
 
 - name: Deactivate Wireless Network Interfaces - NetworkManager Deactivate Wireless Network Interfaces
   ansible.builtin.command: nmcli radio wifi off
+  changed_when: true
   when:
   - DISA_STIG_RHEL_08_040110 | bool
   - low_complexity | bool
@@ -7575,7 +7829,9 @@
   tags:
   - CCE-83501-7
   - DISA-STIG-RHEL-08-040110
-  - NIST-800-171-3.1.16
+  - NIST-800-171-03.01.16
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
   - NIST-800-53-AC-18(3)
   - NIST-800-53-AC-18(a)
   - NIST-800-53-CM-6(a)
@@ -7624,6 +7880,11 @@
   tags:
   - CCE-80783-4
   - DISA-STIG-RHEL-08-010190
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -7655,6 +7916,11 @@
   tags:
   - CCE-80783-4
   - DISA-STIG-RHEL-08-010190
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -7682,6 +7948,11 @@
   tags:
   - CCE-80783-4
   - DISA-STIG-RHEL-08-010190
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -7719,6 +7990,11 @@
   tags:
   - CCE-80783-4
   - DISA-STIG-RHEL-08-010190
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -7747,6 +8023,11 @@
   tags:
   - CCE-80783-4
   - DISA-STIG-RHEL-08-010190
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -7764,6 +8045,11 @@
   tags:
   - CCE-80783-4
   - DISA-STIG-RHEL-08-010190
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -7792,6 +8078,11 @@
   tags:
   - CCE-80783-4
   - DISA-STIG-RHEL-08-010190
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -7828,6 +8119,11 @@
   tags:
   - CCE-80783-4
   - DISA-STIG-RHEL-08-010190
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -7848,6 +8144,11 @@
   tags:
   - CCE-80783-4
   - DISA-STIG-RHEL-08-010190
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -8486,6 +8787,12 @@
   tags:
   - CCE-80837-8
   - DISA-STIG-RHEL-08-040120
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -8521,6 +8828,12 @@
   tags:
   - CCE-80837-8
   - DISA-STIG-RHEL-08-040120
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -8563,6 +8876,12 @@
   tags:
   - CCE-80837-8
   - DISA-STIG-RHEL-08-040120
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -8595,6 +8914,12 @@
   tags:
   - CCE-80837-8
   - DISA-STIG-RHEL-08-040120
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -8636,6 +8961,12 @@
   tags:
   - CCE-80837-8
   - DISA-STIG-RHEL-08-040120
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -8669,6 +9000,12 @@
   tags:
   - CCE-80838-6
   - DISA-STIG-RHEL-08-040122
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -8704,6 +9041,12 @@
   tags:
   - CCE-80838-6
   - DISA-STIG-RHEL-08-040122
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -8746,6 +9089,12 @@
   tags:
   - CCE-80838-6
   - DISA-STIG-RHEL-08-040122
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -8778,6 +9127,12 @@
   tags:
   - CCE-80838-6
   - DISA-STIG-RHEL-08-040122
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -8819,6 +9174,12 @@
   tags:
   - CCE-80838-6
   - DISA-STIG-RHEL-08-040122
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -8852,6 +9213,12 @@
   tags:
   - CCE-80839-4
   - DISA-STIG-RHEL-08-040121
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -8887,6 +9254,12 @@
   tags:
   - CCE-80839-4
   - DISA-STIG-RHEL-08-040121
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -8929,6 +9302,12 @@
   tags:
   - CCE-80839-4
   - DISA-STIG-RHEL-08-040121
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -8961,6 +9340,12 @@
   tags:
   - CCE-80839-4
   - DISA-STIG-RHEL-08-040121
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -9002,6 +9387,12 @@
   tags:
   - CCE-80839-4
   - DISA-STIG-RHEL-08-040121
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -9033,7 +9424,6 @@
   tags:
   - CCE-80913-7
   - DISA-STIG-RHEL-08-010375
-  - NIST-800-171-3.1.5
   - NIST-800-53-SI-11(a)
   - NIST-800-53-SI-11(b)
   - disable_strategy
@@ -9045,7 +9435,10 @@
 
 - name: Restrict Access to Kernel Message Buffer - Find all files that contain kernel.dmesg_restrict
   ansible.builtin.shell:
-    cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.dmesg_restrict\s*=\s*.*$'
+    cmd: 'set -o pipefail
+
+      find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*kernel.dmesg_restrict\s*=\s*.*$'''
+    executable: /bin/bash
   register: find_all_values
   check_mode: false
   changed_when: false
@@ -9062,7 +9455,6 @@
   tags:
   - CCE-80913-7
   - DISA-STIG-RHEL-08-010375
-  - NIST-800-171-3.1.5
   - NIST-800-53-SI-11(a)
   - NIST-800-53-SI-11(b)
   - disable_strategy
@@ -9074,7 +9466,10 @@
 
 - name: Restrict Access to Kernel Message Buffer - Find all files that set kernel.dmesg_restrict to correct value
   ansible.builtin.shell:
-    cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.dmesg_restrict\s*=\s*1$'
+    cmd: 'set -o pipefail
+
+      find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*kernel.dmesg_restrict\s*=\s*1$'''
+    executable: /bin/bash
   register: find_correct_value
   check_mode: false
   changed_when: false
@@ -9091,7 +9486,6 @@
   tags:
   - CCE-80913-7
   - DISA-STIG-RHEL-08-010375
-  - NIST-800-171-3.1.5
   - NIST-800-53-SI-11(a)
   - NIST-800-53-SI-11(b)
   - disable_strategy
@@ -9121,7 +9515,6 @@
   tags:
   - CCE-80913-7
   - DISA-STIG-RHEL-08-010375
-  - NIST-800-171-3.1.5
   - NIST-800-53-SI-11(a)
   - NIST-800-53-SI-11(b)
   - disable_strategy
@@ -9131,13 +9524,10 @@
   - reboot_required
   - sysctl_kernel_dmesg_restrict
 
-- name: Restrict Access to Kernel Message Buffer - Comment out any occurrences of kernel.dmesg_restrict from /etc/sysctl.conf
-  ansible.builtin.replace:
-    path: '{{ item }}'
-    regexp: ^[\s]*kernel.dmesg_restrict
-    replace: '#kernel.dmesg_restrict'
-  with_fileglob:
-  - /etc/sysctl.conf
+- name: Restrict Access to Kernel Message Buffer - Check if /etc/sysctl.conf exists
+  ansible.builtin.stat:
+    path: /etc/sysctl.conf
+  register: sysctl_conf_stat
   when:
   - DISA_STIG_RHEL_08_010375 | bool
   - disable_strategy | bool
@@ -9150,7 +9540,33 @@
   tags:
   - CCE-80913-7
   - DISA-STIG-RHEL-08-010375
-  - NIST-800-171-3.1.5
+  - NIST-800-53-SI-11(a)
+  - NIST-800-53-SI-11(b)
+  - disable_strategy
+  - low_complexity
+  - low_severity
+  - medium_disruption
+  - reboot_required
+  - sysctl_kernel_dmesg_restrict
+
+- name: Restrict Access to Kernel Message Buffer - Comment out any occurrences of kernel.dmesg_restrict from /etc/sysctl.conf
+  ansible.builtin.replace:
+    path: /etc/sysctl.conf
+    regexp: ^[\s]*kernel.dmesg_restrict
+    replace: '#kernel.dmesg_restrict'
+  when:
+  - DISA_STIG_RHEL_08_010375 | bool
+  - disable_strategy | bool
+  - low_complexity | bool
+  - low_severity | bool
+  - medium_disruption | bool
+  - reboot_required | bool
+  - sysctl_kernel_dmesg_restrict | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - sysctl_conf_stat.stat.exists
+  tags:
+  - CCE-80913-7
+  - DISA-STIG-RHEL-08-010375
   - NIST-800-53-SI-11(a)
   - NIST-800-53-SI-11(b)
   - disable_strategy
@@ -9179,7 +9595,6 @@
   tags:
   - CCE-80913-7
   - DISA-STIG-RHEL-08-010375
-  - NIST-800-171-3.1.5
   - NIST-800-53-SI-11(a)
   - NIST-800-53-SI-11(b)
   - disable_strategy
@@ -9217,7 +9632,10 @@
 
 - name: Disable Kernel Image Loading - Find all files that contain kernel.kexec_load_disabled
   ansible.builtin.shell:
-    cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.kexec_load_disabled\s*=\s*.*$'
+    cmd: 'set -o pipefail
+
+      find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*kernel.kexec_load_disabled\s*=\s*.*$'''
+    executable: /bin/bash
   register: find_all_values
   check_mode: false
   changed_when: false
@@ -9244,7 +9662,10 @@
 
 - name: Disable Kernel Image Loading - Find all files that set kernel.kexec_load_disabled to correct value
   ansible.builtin.shell:
-    cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.kexec_load_disabled\s*=\s*1$'
+    cmd: 'set -o pipefail
+
+      find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*kernel.kexec_load_disabled\s*=\s*1$'''
+    executable: /bin/bash
   register: find_correct_value
   check_mode: false
   changed_when: false
@@ -9297,13 +9718,10 @@
   - reboot_required
   - sysctl_kernel_kexec_load_disabled
 
-- name: Disable Kernel Image Loading - Comment out any occurrences of kernel.kexec_load_disabled from /etc/sysctl.conf
-  ansible.builtin.replace:
-    path: '{{ item }}'
-    regexp: ^[\s]*kernel.kexec_load_disabled
-    replace: '#kernel.kexec_load_disabled'
-  with_fileglob:
-  - /etc/sysctl.conf
+- name: Disable Kernel Image Loading - Check if /etc/sysctl.conf exists
+  ansible.builtin.stat:
+    path: /etc/sysctl.conf
+  register: sysctl_conf_stat
   when:
   - DISA_STIG_RHEL_08_010372 | bool
   - disable_strategy | bool
@@ -9313,6 +9731,32 @@
   - reboot_required | bool
   - sysctl_kernel_kexec_load_disabled | bool
   - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-80952-5
+  - DISA-STIG-RHEL-08-010372
+  - NIST-800-53-CM-6
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - medium_severity
+  - reboot_required
+  - sysctl_kernel_kexec_load_disabled
+
+- name: Disable Kernel Image Loading - Comment out any occurrences of kernel.kexec_load_disabled from /etc/sysctl.conf
+  ansible.builtin.replace:
+    path: /etc/sysctl.conf
+    regexp: ^[\s]*kernel.kexec_load_disabled
+    replace: '#kernel.kexec_load_disabled'
+  when:
+  - DISA_STIG_RHEL_08_010372 | bool
+  - disable_strategy | bool
+  - low_complexity | bool
+  - medium_disruption | bool
+  - medium_severity | bool
+  - reboot_required | bool
+  - sysctl_kernel_kexec_load_disabled | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - sysctl_conf_stat.stat.exists
   tags:
   - CCE-80952-5
   - DISA-STIG-RHEL-08-010372
@@ -9380,7 +9824,10 @@
 
 - name: Disable Access to Network bpf() Syscall From Unprivileged Processes - Find all files that contain kernel.unprivileged_bpf_disabled
   ansible.builtin.shell:
-    cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.unprivileged_bpf_disabled\s*=\s*.*$'
+    cmd: 'set -o pipefail
+
+      find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*kernel.unprivileged_bpf_disabled\s*=\s*.*$'''
+    executable: /bin/bash
   register: find_all_values
   check_mode: false
   changed_when: false
@@ -9409,7 +9856,10 @@
 - name: Disable Access to Network bpf() Syscall From Unprivileged Processes - Find all files that set kernel.unprivileged_bpf_disabled
     to correct value
   ansible.builtin.shell:
-    cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.unprivileged_bpf_disabled\s*=\s*1$'
+    cmd: 'set -o pipefail
+
+      find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*kernel.unprivileged_bpf_disabled\s*=\s*1$'''
+    executable: /bin/bash
   register: find_correct_value
   check_mode: false
   changed_when: false
@@ -9465,14 +9915,10 @@
   - reboot_required
   - sysctl_kernel_unprivileged_bpf_disabled
 
-- name: Disable Access to Network bpf() Syscall From Unprivileged Processes - Comment out any occurrences of kernel.unprivileged_bpf_disabled
-    from /etc/sysctl.conf
-  ansible.builtin.replace:
-    path: '{{ item }}'
-    regexp: ^[\s]*kernel.unprivileged_bpf_disabled
-    replace: '#kernel.unprivileged_bpf_disabled'
-  with_fileglob:
-  - /etc/sysctl.conf
+- name: Disable Access to Network bpf() Syscall From Unprivileged Processes - Check if /etc/sysctl.conf exists
+  ansible.builtin.stat:
+    path: /etc/sysctl.conf
+  register: sysctl_conf_stat
   when:
   - DISA_STIG_RHEL_08_040281 | bool
   - disable_strategy | bool
@@ -9482,6 +9928,34 @@
   - reboot_required | bool
   - sysctl_kernel_unprivileged_bpf_disabled | bool
   - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-82974-7
+  - DISA-STIG-RHEL-08-040281
+  - NIST-800-53-AC-6
+  - NIST-800-53-SC-7(10)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - medium_severity
+  - reboot_required
+  - sysctl_kernel_unprivileged_bpf_disabled
+
+- name: Disable Access to Network bpf() Syscall From Unprivileged Processes - Comment out any occurrences of kernel.unprivileged_bpf_disabled
+    from /etc/sysctl.conf
+  ansible.builtin.replace:
+    path: /etc/sysctl.conf
+    regexp: ^[\s]*kernel.unprivileged_bpf_disabled
+    replace: '#kernel.unprivileged_bpf_disabled'
+  when:
+  - DISA_STIG_RHEL_08_040281 | bool
+  - disable_strategy | bool
+  - low_complexity | bool
+  - medium_disruption | bool
+  - medium_severity | bool
+  - reboot_required | bool
+  - sysctl_kernel_unprivileged_bpf_disabled | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - sysctl_conf_stat.stat.exists
   tags:
   - CCE-82974-7
   - DISA-STIG-RHEL-08-040281
@@ -9541,6 +10015,8 @@
   tags:
   - CCE-80953-3
   - DISA-STIG-RHEL-08-040282
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-SC-7(10)
   - disable_strategy
   - low_complexity
@@ -9551,7 +10027,10 @@
 
 - name: Restrict usage of ptrace to descendant processes - Find all files that contain kernel.yama.ptrace_scope
   ansible.builtin.shell:
-    cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.yama.ptrace_scope\s*=\s*.*$'
+    cmd: 'set -o pipefail
+
+      find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*kernel.yama.ptrace_scope\s*=\s*.*$'''
+    executable: /bin/bash
   register: find_all_values
   check_mode: false
   changed_when: false
@@ -9568,6 +10047,8 @@
   tags:
   - CCE-80953-3
   - DISA-STIG-RHEL-08-040282
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-SC-7(10)
   - disable_strategy
   - low_complexity
@@ -9578,7 +10059,10 @@
 
 - name: Restrict usage of ptrace to descendant processes - Find all files that set kernel.yama.ptrace_scope to correct value
   ansible.builtin.shell:
-    cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.yama.ptrace_scope\s*=\s*1$'
+    cmd: 'set -o pipefail
+
+      find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*kernel.yama.ptrace_scope\s*=\s*1$'''
+    executable: /bin/bash
   register: find_correct_value
   check_mode: false
   changed_when: false
@@ -9595,6 +10079,8 @@
   tags:
   - CCE-80953-3
   - DISA-STIG-RHEL-08-040282
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-SC-7(10)
   - disable_strategy
   - low_complexity
@@ -9624,6 +10110,8 @@
   tags:
   - CCE-80953-3
   - DISA-STIG-RHEL-08-040282
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-SC-7(10)
   - disable_strategy
   - low_complexity
@@ -9632,13 +10120,10 @@
   - reboot_required
   - sysctl_kernel_yama_ptrace_scope
 
-- name: Restrict usage of ptrace to descendant processes - Comment out any occurrences of kernel.yama.ptrace_scope from /etc/sysctl.conf
-  ansible.builtin.replace:
-    path: '{{ item }}'
-    regexp: ^[\s]*kernel.yama.ptrace_scope
-    replace: '#kernel.yama.ptrace_scope'
-  with_fileglob:
-  - /etc/sysctl.conf
+- name: Restrict usage of ptrace to descendant processes - Check if /etc/sysctl.conf exists
+  ansible.builtin.stat:
+    path: /etc/sysctl.conf
+  register: sysctl_conf_stat
   when:
   - DISA_STIG_RHEL_08_040282 | bool
   - disable_strategy | bool
@@ -9651,6 +10136,36 @@
   tags:
   - CCE-80953-3
   - DISA-STIG-RHEL-08-040282
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-SC-7(10)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - medium_severity
+  - reboot_required
+  - sysctl_kernel_yama_ptrace_scope
+
+- name: Restrict usage of ptrace to descendant processes - Comment out any occurrences of kernel.yama.ptrace_scope from /etc/sysctl.conf
+  ansible.builtin.replace:
+    path: /etc/sysctl.conf
+    regexp: ^[\s]*kernel.yama.ptrace_scope
+    replace: '#kernel.yama.ptrace_scope'
+  when:
+  - DISA_STIG_RHEL_08_040282 | bool
+  - disable_strategy | bool
+  - low_complexity | bool
+  - medium_disruption | bool
+  - medium_severity | bool
+  - reboot_required | bool
+  - sysctl_kernel_yama_ptrace_scope | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - sysctl_conf_stat.stat.exists
+  tags:
+  - CCE-80953-3
+  - DISA-STIG-RHEL-08-040282
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-SC-7(10)
   - disable_strategy
   - low_complexity
@@ -9678,6 +10193,8 @@
   tags:
   - CCE-80953-3
   - DISA-STIG-RHEL-08-040282
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-SC-7(10)
   - disable_strategy
   - low_complexity
@@ -9715,7 +10232,10 @@
 
 - name: Harden the operation of the BPF just-in-time compiler - Find all files that contain net.core.bpf_jit_harden
   ansible.builtin.shell:
-    cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*net.core.bpf_jit_harden\s*=\s*.*$'
+    cmd: 'set -o pipefail
+
+      find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*net.core.bpf_jit_harden\s*=\s*.*$'''
+    executable: /bin/bash
   register: find_all_values
   check_mode: false
   changed_when: false
@@ -9744,7 +10264,10 @@
 - name: Harden the operation of the BPF just-in-time compiler - Find all files that set net.core.bpf_jit_harden to correct
     value
   ansible.builtin.shell:
-    cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*net.core.bpf_jit_harden\s*=\s*2$'
+    cmd: 'set -o pipefail
+
+      find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*net.core.bpf_jit_harden\s*=\s*2$'''
+    executable: /bin/bash
   register: find_correct_value
   check_mode: false
   changed_when: false
@@ -9800,14 +10323,10 @@
   - reboot_required
   - sysctl_net_core_bpf_jit_harden
 
-- name: Harden the operation of the BPF just-in-time compiler - Comment out any occurrences of net.core.bpf_jit_harden from
-    /etc/sysctl.conf
-  ansible.builtin.replace:
-    path: '{{ item }}'
-    regexp: ^[\s]*net.core.bpf_jit_harden
-    replace: '#net.core.bpf_jit_harden'
-  with_fileglob:
-  - /etc/sysctl.conf
+- name: Harden the operation of the BPF just-in-time compiler - Check if /etc/sysctl.conf exists
+  ansible.builtin.stat:
+    path: /etc/sysctl.conf
+  register: sysctl_conf_stat
   when:
   - DISA_STIG_RHEL_08_040286 | bool
   - disable_strategy | bool
@@ -9817,6 +10336,34 @@
   - reboot_required | bool
   - sysctl_net_core_bpf_jit_harden | bool
   - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-82934-1
+  - DISA-STIG-RHEL-08-040286
+  - NIST-800-53-CM-6
+  - NIST-800-53-SC-7(10)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - medium_severity
+  - reboot_required
+  - sysctl_net_core_bpf_jit_harden
+
+- name: Harden the operation of the BPF just-in-time compiler - Comment out any occurrences of net.core.bpf_jit_harden from
+    /etc/sysctl.conf
+  ansible.builtin.replace:
+    path: /etc/sysctl.conf
+    regexp: ^[\s]*net.core.bpf_jit_harden
+    replace: '#net.core.bpf_jit_harden'
+  when:
+  - DISA_STIG_RHEL_08_040286 | bool
+  - disable_strategy | bool
+  - low_complexity | bool
+  - medium_disruption | bool
+  - medium_severity | bool
+  - reboot_required | bool
+  - sysctl_net_core_bpf_jit_harden | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - sysctl_conf_stat.stat.exists
   tags:
   - CCE-82934-1
   - DISA-STIG-RHEL-08-040286
@@ -9871,7 +10418,6 @@
   - ( "kernel-core" in ansible_facts.packages and ansible_architecture == "x86_64" )
   tags:
   - CCE-80914-5
-  - NIST-800-171-3.1.7
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-39
   - low_complexity
@@ -9897,7 +10443,6 @@
   - ( "kernel-core" in ansible_facts.packages and ansible_architecture == "x86_64" )
   tags:
   - CCE-80914-5
-  - NIST-800-171-3.1.7
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-39
   - low_complexity
@@ -9909,6 +10454,7 @@
 
 - name: Update grub defaults and the bootloader menu
   ansible.builtin.command: /sbin/grubby --update-kernel=ALL --remove-args="noexec"
+  changed_when: true
   when:
   - low_complexity | bool
   - low_disruption | bool
@@ -9920,7 +10466,6 @@
   - (grubby_info.stdout is search('noexec')) or ((etc_default_grub['content'] | b64decode) is search('noexec'))
   tags:
   - CCE-80914-5
-  - NIST-800-171-3.1.7
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-39
   - low_complexity
@@ -9948,6 +10493,8 @@
   tags:
   - CCE-80915-2
   - DISA-STIG-RHEL-08-040283
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-30
   - NIST-800-53-SC-30(2)
@@ -9961,7 +10508,10 @@
 
 - name: Restrict Exposed Kernel Pointer Addresses Access - Find all files that contain kernel.kptr_restrict
   ansible.builtin.shell:
-    cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.kptr_restrict\s*=\s*.*$'
+    cmd: 'set -o pipefail
+
+      find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*kernel.kptr_restrict\s*=\s*.*$'''
+    executable: /bin/bash
   register: find_all_values
   check_mode: false
   changed_when: false
@@ -9978,6 +10528,8 @@
   tags:
   - CCE-80915-2
   - DISA-STIG-RHEL-08-040283
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-30
   - NIST-800-53-SC-30(2)
@@ -9991,7 +10543,10 @@
 
 - name: Restrict Exposed Kernel Pointer Addresses Access - Find all files that set kernel.kptr_restrict to correct value
   ansible.builtin.shell:
-    cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.kptr_restrict\s*=\s*1$'
+    cmd: 'set -o pipefail
+
+      find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*kernel.kptr_restrict\s*=\s*1$'''
+    executable: /bin/bash
   register: find_correct_value
   check_mode: false
   changed_when: false
@@ -10008,6 +10563,8 @@
   tags:
   - CCE-80915-2
   - DISA-STIG-RHEL-08-040283
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-30
   - NIST-800-53-SC-30(2)
@@ -10040,6 +10597,37 @@
   tags:
   - CCE-80915-2
   - DISA-STIG-RHEL-08-040283
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SC-30
+  - NIST-800-53-SC-30(2)
+  - NIST-800-53-SC-30(5)
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - medium_severity
+  - reboot_required
+  - sysctl_kernel_kptr_restrict
+
+- name: Restrict Exposed Kernel Pointer Addresses Access - Check if /etc/sysctl.conf exists
+  ansible.builtin.stat:
+    path: /etc/sysctl.conf
+  register: sysctl_conf_stat
+  when:
+  - DISA_STIG_RHEL_08_040283 | bool
+  - disable_strategy | bool
+  - low_complexity | bool
+  - medium_disruption | bool
+  - medium_severity | bool
+  - reboot_required | bool
+  - sysctl_kernel_kptr_restrict | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-80915-2
+  - DISA-STIG-RHEL-08-040283
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-30
   - NIST-800-53-SC-30(2)
@@ -10053,11 +10641,9 @@
 
 - name: Restrict Exposed Kernel Pointer Addresses Access - Comment out any occurrences of kernel.kptr_restrict from /etc/sysctl.conf
   ansible.builtin.replace:
-    path: '{{ item }}'
+    path: /etc/sysctl.conf
     regexp: ^[\s]*kernel.kptr_restrict
     replace: '#kernel.kptr_restrict'
-  with_fileglob:
-  - /etc/sysctl.conf
   when:
   - DISA_STIG_RHEL_08_040283 | bool
   - disable_strategy | bool
@@ -10067,9 +10653,12 @@
   - reboot_required | bool
   - sysctl_kernel_kptr_restrict | bool
   - '"kernel-core" in ansible_facts.packages'
+  - sysctl_conf_stat.stat.exists
   tags:
   - CCE-80915-2
   - DISA-STIG-RHEL-08-040283
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-30
   - NIST-800-53-SC-30(2)
@@ -10100,6 +10689,8 @@
   tags:
   - CCE-80915-2
   - DISA-STIG-RHEL-08-040283
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-30
   - NIST-800-53-SC-30(2)
@@ -10129,7 +10720,9 @@
   tags:
   - CCE-80916-0
   - DISA-STIG-RHEL-08-010430
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-172-03.14.14E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-30
   - NIST-800-53-SC-30(2)
@@ -10146,7 +10739,10 @@
 
 - name: Enable Randomized Layout of Virtual Address Space - Find all files that contain kernel.randomize_va_space
   ansible.builtin.shell:
-    cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.randomize_va_space\s*=\s*.*$'
+    cmd: 'set -o pipefail
+
+      find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*kernel.randomize_va_space\s*=\s*.*$'''
+    executable: /bin/bash
   register: find_all_values
   check_mode: false
   changed_when: false
@@ -10163,7 +10759,9 @@
   tags:
   - CCE-80916-0
   - DISA-STIG-RHEL-08-010430
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-172-03.14.14E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-30
   - NIST-800-53-SC-30(2)
@@ -10180,7 +10778,10 @@
 
 - name: Enable Randomized Layout of Virtual Address Space - Find all files that set kernel.randomize_va_space to correct value
   ansible.builtin.shell:
-    cmd: find -L {{ sysctl_paths | join(" ") }} -type f -name '*.conf' | xargs grep -HP '^\s*kernel.randomize_va_space\s*=\s*2$'
+    cmd: 'set -o pipefail
+
+      find -L {{ sysctl_paths | join(" ") }} -type f -name ''*.conf'' | xargs grep -HP ''^\s*kernel.randomize_va_space\s*=\s*2$'''
+    executable: /bin/bash
   register: find_correct_value
   check_mode: false
   changed_when: false
@@ -10197,7 +10798,9 @@
   tags:
   - CCE-80916-0
   - DISA-STIG-RHEL-08-010430
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-172-03.14.14E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-30
   - NIST-800-53-SC-30(2)
@@ -10233,7 +10836,42 @@
   tags:
   - CCE-80916-0
   - DISA-STIG-RHEL-08-010430
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-172-03.14.14E
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SC-30
+  - NIST-800-53-SC-30(2)
+  - PCI-DSS-Req-2.2.1
+  - PCI-DSSv4-3.3
+  - PCI-DSSv4-3.3.1
+  - PCI-DSSv4-3.3.1.1
+  - disable_strategy
+  - low_complexity
+  - medium_disruption
+  - medium_severity
+  - reboot_required
+  - sysctl_kernel_randomize_va_space
+
+- name: Enable Randomized Layout of Virtual Address Space - Check if /etc/sysctl.conf exists
+  ansible.builtin.stat:
+    path: /etc/sysctl.conf
+  register: sysctl_conf_stat
+  when:
+  - DISA_STIG_RHEL_08_010430 | bool
+  - disable_strategy | bool
+  - low_complexity | bool
+  - medium_disruption | bool
+  - medium_severity | bool
+  - reboot_required | bool
+  - sysctl_kernel_randomize_va_space | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-80916-0
+  - DISA-STIG-RHEL-08-010430
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-172-03.14.14E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-30
   - NIST-800-53-SC-30(2)
@@ -10251,11 +10889,9 @@
 - name: Enable Randomized Layout of Virtual Address Space - Comment out any occurrences of kernel.randomize_va_space from
     /etc/sysctl.conf
   ansible.builtin.replace:
-    path: '{{ item }}'
+    path: /etc/sysctl.conf
     regexp: ^[\s]*kernel.randomize_va_space
     replace: '#kernel.randomize_va_space'
-  with_fileglob:
-  - /etc/sysctl.conf
   when:
   - DISA_STIG_RHEL_08_010430 | bool
   - disable_strategy | bool
@@ -10265,10 +10901,13 @@
   - reboot_required | bool
   - sysctl_kernel_randomize_va_space | bool
   - '"kernel-core" in ansible_facts.packages'
+  - sysctl_conf_stat.stat.exists
   tags:
   - CCE-80916-0
   - DISA-STIG-RHEL-08-010430
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-172-03.14.14E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-30
   - NIST-800-53-SC-30(2)
@@ -10302,7 +10941,9 @@
   tags:
   - CCE-80916-0
   - DISA-STIG-RHEL-08-010430
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.04.02E
+  - NIST-800-172-03.14.14E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-30
   - NIST-800-53-SC-30(2)
@@ -10317,6 +10958,39 @@
   - reboot_required
   - sysctl_kernel_randomize_va_space
 
+- name: Check the current permissions of /etc/selinux/config to preserve them
+  ansible.builtin.stat:
+    path: /etc/selinux/config
+  register: kvp_mode_stat
+  when:
+  - DISA_STIG_RHEL_08_010450 | bool
+  - configure_strategy | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - selinux_policytype | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-80868-3
+  - DISA-STIG-RHEL-08-010450
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
+  - NIST-800-53-AC-3
+  - NIST-800-53-AC-3(3)(a)
+  - NIST-800-53-AU-9
+  - NIST-800-53-SC-7(21)
+  - PCI-DSSv4-1.2
+  - PCI-DSSv4-1.2.6
+  - configure_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - selinux_policytype
+
 - name: Configure SELinux Policy
   block:
   - name: Check for duplicate values
@@ -10324,6 +10998,7 @@
       path: /etc/selinux/config
       create: true
       regexp: (?i)^SELINUXTYPE=
+      mode: '{{ kvp_mode_stat.stat.mode if kvp_mode_stat.stat.exists else ''0644'' }}'
       state: absent
     check_mode: true
     changed_when: false
@@ -10333,6 +11008,7 @@
       path: /etc/selinux/config
       create: true
       regexp: (?i)^SELINUXTYPE=
+      mode: '{{ kvp_mode_stat.stat.mode if kvp_mode_stat.stat.exists else ''0644'' }}'
       state: absent
     when: dupes.found is defined and dupes.found > 1
   - name: Insert correct line to /etc/selinux/config
@@ -10340,6 +11016,7 @@
       path: /etc/selinux/config
       create: true
       regexp: (?i)^SELINUXTYPE=
+      mode: '{{ kvp_mode_stat.stat.mode if kvp_mode_stat.stat.exists else ''0644'' }}'
       line: SELINUXTYPE={{ var_selinux_policy_name }}
       state: present
   when:
@@ -10354,8 +11031,10 @@
   tags:
   - CCE-80868-3
   - DISA-STIG-RHEL-08-010450
-  - NIST-800-171-3.1.2
-  - NIST-800-171-3.7.2
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-3
   - NIST-800-53-AC-3(3)(a)
   - NIST-800-53-AU-9
@@ -10380,15 +11059,17 @@
   - high_severity | bool
   - low_complexity | bool
   - low_disruption | bool
-  - no_reboot_needed | bool
+  - reboot_required | bool
   - restrict_strategy | bool
   - selinux_state | bool
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-80869-1
   - DISA-STIG-RHEL-08-010170
-  - NIST-800-171-3.1.2
-  - NIST-800-171-3.7.2
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-3
   - NIST-800-53-AC-3(3)(a)
   - NIST-800-53-AU-9
@@ -10398,7 +11079,7 @@
   - high_severity
   - low_complexity
   - low_disruption
-  - no_reboot_needed
+  - reboot_required
   - restrict_strategy
   - selinux_state
 
@@ -10409,6 +11090,7 @@
       path: /etc/selinux/config
       create: true
       regexp: (?i)^SELINUX=
+      mode: '0644'
       state: absent
     check_mode: true
     changed_when: false
@@ -10418,6 +11100,7 @@
       path: /etc/selinux/config
       create: true
       regexp: (?i)^SELINUX=
+      mode: '0644'
       state: absent
     when: dupes.found is defined and dupes.found > 1
   - name: Insert correct line to /etc/selinux/config
@@ -10425,6 +11108,7 @@
       path: /etc/selinux/config
       create: true
       regexp: (?i)^SELINUX=
+      mode: '0644'
       line: SELINUX={{ var_selinux_state }}
       state: present
   when:
@@ -10432,15 +11116,17 @@
   - high_severity | bool
   - low_complexity | bool
   - low_disruption | bool
-  - no_reboot_needed | bool
+  - reboot_required | bool
   - restrict_strategy | bool
   - selinux_state | bool
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-80869-1
   - DISA-STIG-RHEL-08-010170
-  - NIST-800-171-3.1.2
-  - NIST-800-171-3.7.2
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-3
   - NIST-800-53-AC-3(3)(a)
   - NIST-800-53-AU-9
@@ -10450,7 +11136,7 @@
   - high_severity
   - low_complexity
   - low_disruption
-  - no_reboot_needed
+  - reboot_required
   - restrict_strategy
   - selinux_state
 
@@ -10466,7 +11152,7 @@
   - high_severity | bool
   - low_complexity | bool
   - low_disruption | bool
-  - no_reboot_needed | bool
+  - reboot_required | bool
   - restrict_strategy | bool
   - selinux_state | bool
   - '"kernel-core" in ansible_facts.packages'
@@ -10474,8 +11160,10 @@
   tags:
   - CCE-80869-1
   - DISA-STIG-RHEL-08-010170
-  - NIST-800-171-3.1.2
-  - NIST-800-171-3.7.2
+  - NIST-800-171-03.01.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-3
   - NIST-800-53-AC-3(3)(a)
   - NIST-800-53-AU-9
@@ -10485,7 +11173,7 @@
   - high_severity
   - low_complexity
   - low_disruption
-  - no_reboot_needed
+  - reboot_required
   - restrict_strategy
   - selinux_state
 
@@ -10507,7 +11195,6 @@
     != "disabled" )
   tags:
   - CCE-84297-1
-  - NIST-800-171-80424-5
   - enable_strategy
   - low_complexity
   - low_disruption
@@ -10532,7 +11219,6 @@
   - '''ntp'' in ansible_facts.packages'
   tags:
   - CCE-80874-1
-  - NIST-800-171-3.3.7
   - NIST-800-53-AU-12(1)
   - NIST-800-53-AU-8(1)(a)
   - NIST-800-53-CM-6(a)
@@ -10563,7 +11249,6 @@
   - ('chrony' in ansible_facts.packages) or ('chronyd' in ansible_facts.packages)
   tags:
   - CCE-80874-1
-  - NIST-800-171-3.3.7
   - NIST-800-53-AU-12(1)
   - NIST-800-53-AU-8(1)(a)
   - NIST-800-53-CM-6(a)
@@ -10596,6 +11281,7 @@
   tags:
   - CCE-82873-1
   - DISA-STIG-RHEL-08-030740
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-8(1)(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.4.3
@@ -10610,7 +11296,10 @@
 
 - name: Extract sourcedir paths from chrony configuration
   ansible.builtin.shell:
-    cmd: grep '^[[:space:]]*sourcedir[[:space:]]\+' /etc/chrony.conf | awk '{print $2}'
+    cmd: 'set -o pipefail
+
+      grep ''^[[:space:]]*sourcedir[[:space:]]\+'' /etc/chrony.conf | awk ''{print $2}'''
+    executable: /bin/bash
   register: chrony_sourcedir_paths
   changed_when: false
   failed_when: false
@@ -10628,6 +11317,7 @@
   tags:
   - CCE-82873-1
   - DISA-STIG-RHEL-08-030740
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-8(1)(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.4.3
@@ -10642,8 +11332,9 @@
 
 - name: Check for server/pool entries in sourcedir .sources files
   ansible.builtin.shell:
-    cmd: "for dir in {{ chrony_sourcedir_paths.stdout_lines | join(' ') }}; do\n  if [ -d \"$dir\" ]; then\n    grep -q '^[[:space:]]*\\\
-      (server\\|pool\\)[[:space:]]\\+[[:graph:]]\\+' \"$dir\"/*.sources 2>/dev/null && exit 0\n  fi\ndone\nexit 1\n"
+    cmd: "for dir in {{ chrony_sourcedir_paths.stdout_lines | join(' ') }}; do\n  if [ -d \"$dir\" ]; then\n    grep -q -e\
+      \ '^[[:space:]]*server[[:space:]]\\+[[:graph:]]\\+' -e '^[[:space:]]*pool[[:space:]]\\+[[:graph:]]\\+' \"$dir\"/*.sources\
+      \ 2>/dev/null && exit 0\n  fi\ndone\nexit 1\n"
   register: chrony_sourcedir_has_servers
   changed_when: false
   failed_when: false
@@ -10662,6 +11353,7 @@
   tags:
   - CCE-82873-1
   - DISA-STIG-RHEL-08-030740
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-8(1)(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.4.3
@@ -10676,7 +11368,10 @@
 
 - name: Extract confdir paths from chrony configuration
   ansible.builtin.shell:
-    cmd: grep '^[[:space:]]*confdir[[:space:]]\+' /etc/chrony.conf | awk '{print $2}'
+    cmd: 'set -o pipefail
+
+      grep ''^[[:space:]]*confdir[[:space:]]\+'' /etc/chrony.conf | awk ''{print $2}'''
+    executable: /bin/bash
   register: chrony_confdir_paths
   changed_when: false
   failed_when: false
@@ -10695,6 +11390,7 @@
   tags:
   - CCE-82873-1
   - DISA-STIG-RHEL-08-030740
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-8(1)(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.4.3
@@ -10709,8 +11405,9 @@
 
 - name: Check for server/pool entries in confdir .conf files
   ansible.builtin.shell:
-    cmd: "for dir in {{ chrony_confdir_paths.stdout_lines | join(' ') }}; do\n  if [ -d \"$dir\" ]; then\n    grep -q '^[[:space:]]*\\\
-      (server\\|pool\\)[[:space:]]\\+[[:graph:]]\\+' \"$dir\"/*.conf 2>/dev/null && exit 0\n  fi\ndone\nexit 1\n"
+    cmd: "for dir in {{ chrony_confdir_paths.stdout_lines | join(' ') }}; do\n  if [ -d \"$dir\" ]; then\n    grep -q -e '^[[:space:]]*server[[:space:]]\\\
+      +[[:graph:]]\\+' -e '^[[:space:]]*pool[[:space:]]\\+[[:graph:]]\\+' \"$dir\"/*.conf 2>/dev/null && exit 0\n  fi\ndone\n\
+      exit 1\n"
   register: chrony_confdir_has_servers
   changed_when: false
   failed_when: false
@@ -10730,6 +11427,7 @@
   tags:
   - CCE-82873-1
   - DISA-STIG-RHEL-08-030740
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-8(1)(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.4.3
@@ -10763,6 +11461,7 @@
   tags:
   - CCE-82873-1
   - DISA-STIG-RHEL-08-030740
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-8(1)(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.4.3
@@ -10799,6 +11498,7 @@
   tags:
   - CCE-82873-1
   - DISA-STIG-RHEL-08-030740
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-8(1)(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.4.3
@@ -10833,6 +11533,7 @@
   tags:
   - CCE-82873-1
   - DISA-STIG-RHEL-08-030740
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-8(1)(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.4.3
@@ -10870,6 +11571,7 @@
   tags:
   - CCE-82873-1
   - DISA-STIG-RHEL-08-030740
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-8(1)(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.4.3
@@ -10906,6 +11608,7 @@
   tags:
   - CCE-82873-1
   - DISA-STIG-RHEL-08-030740
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-8(1)(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-10.4.3
@@ -11039,10 +11742,16 @@
   - no_reboot_needed
 
 - name: Disable telnet Service - Collect systemd Socket Units Present in the System
-  ansible.builtin.command:
-    cmd: systemctl -q list-unit-files --type socket
+  ansible.builtin.find:
+    paths:
+    - /etc/systemd/system
+    - /run/systemd/system
+    - /usr/lib/systemd/system
+    - /lib/systemd/system
+    - /usr/local/lib/systemd/system
+    patterns: telnet.socket
+    file_type: any
   register: result_systemd_unit_files
-  changed_when: false
   check_mode: false
   when:
   - disable_strategy | bool
@@ -11054,8 +11763,6 @@
   - ( "telnet-server" in ansible_facts.packages and "kernel-core" in ansible_facts.packages )
   tags:
   - CCE-80887-3
-  - NIST-800-171-3.1.13
-  - NIST-800-171-3.4.7
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -11081,11 +11788,9 @@
   - no_reboot_needed | bool
   - service_telnet_disabled | bool
   - ( "telnet-server" in ansible_facts.packages and "kernel-core" in ansible_facts.packages )
-  - result_systemd_unit_files.stdout_lines is search("telnet.socket")
+  - result_systemd_unit_files.matched > 0
   tags:
   - CCE-80887-3
-  - NIST-800-171-3.1.13
-  - NIST-800-171-3.4.7
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -11115,8 +11820,12 @@
   tags:
   - CCE-82424-3
   - DISA-STIG-RHEL-08-010490
-  - NIST-800-171-3.1.13
-  - NIST-800-171-3.13.10
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
+  - NIST-800-172-03.04.02E
   - NIST-800-53-AC-17(a)
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -11149,8 +11858,12 @@
   tags:
   - CCE-82424-3
   - DISA-STIG-RHEL-08-010490
-  - NIST-800-171-3.1.13
-  - NIST-800-171-3.13.10
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
+  - NIST-800-172-03.04.02E
   - NIST-800-53-AC-17(a)
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -11182,8 +11895,12 @@
   tags:
   - CCE-82424-3
   - DISA-STIG-RHEL-08-010490
-  - NIST-800-171-3.1.13
-  - NIST-800-171-3.13.10
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
+  - NIST-800-172-03.04.02E
   - NIST-800-53-AC-17(a)
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -11216,8 +11933,12 @@
   tags:
   - CCE-82424-3
   - DISA-STIG-RHEL-08-010490
-  - NIST-800-171-3.1.13
-  - NIST-800-171-3.13.10
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.04.02
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
+  - NIST-800-172-03.04.02E
   - NIST-800-53-AC-17(a)
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
@@ -11272,7 +11993,9 @@
   tags:
   - CCE-80786-7
   - CJIS-5.5.6
-  - NIST-800-171-3.1.12
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
   - NIST-800-53-AC-17(a)
   - NIST-800-53-AC-3
   - NIST-800-53-CM-6(a)
@@ -11292,14 +12015,20 @@
   block:
   - name: Enable SSH Server firewalld Firewall Exception - Collect NetworkManager connections names
     ansible.builtin.shell:
-      cmd: nmcli -g UUID,TYPE con | grep -v loopback | awk -F ':' '{ print $1 }'
+      cmd: 'set -o pipefail
+
+        nmcli -g UUID,TYPE con | grep -v loopback | awk -F '':'' ''{ print $1 }'''
+      executable: /bin/bash
     register: result_nmcli_cmd_connections_names
     check_mode: false
     changed_when: false
     failed_when: false
   - name: Enable SSH Server firewalld Firewall Exception - Collect NetworkManager connections zones
     ansible.builtin.shell:
-      cmd: nmcli -f connection.zone connection show {{ item | trim }} | awk '{ print $2}'
+      cmd: 'set -o pipefail
+
+        nmcli -f connection.zone connection show {{ item | trim }} | awk ''{ print $2}'''
+      executable: /bin/bash
     register: result_nmcli_cmd_connections_zones
     changed_when: false
     failed_when: false
@@ -11330,7 +12059,10 @@
     - (result_nmcli_cmd_zone_assignment.results | selectattr('changed', 'equalto', true) | list | length > 0)
   - name: Enable SSH Server firewalld Firewall Exception - Collect firewalld active zones
     ansible.builtin.shell:
-      cmd: firewall-cmd --get-active-zones | grep -v "^ " | cut -d " " -f 1
+      cmd: 'set -o pipefail
+
+        firewall-cmd --get-active-zones | grep -v "^ " | cut -d " " -f 1'
+      executable: /bin/bash
     register: result_firewall_cmd_zones_names
     changed_when: false
     failed_when: false
@@ -11359,7 +12091,6 @@
   - ('NetworkManager.service' in ansible_facts.services and ansible_facts.services['NetworkManager.service'].state == 'running')
   tags:
   - CCE-80820-4
-  - NIST-800-171-3.1.12
   - NIST-800-53-AC-17(a)
   - NIST-800-53-CM-6(b)
   - NIST-800-53-CM-7(a)
@@ -11395,7 +12126,6 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-80820-4
-  - NIST-800-171-3.1.12
   - NIST-800-53-AC-17(a)
   - NIST-800-53-CM-6(b)
   - NIST-800-53-CM-7(a)
@@ -11451,8 +12181,6 @@
   tags:
   - CCE-80894-9
   - CJIS-5.5.6
-  - NIST-800-171-3.1.13
-  - NIST-800-171-3.5.4
   - NIST-800-53-AC-17(2)
   - NIST-800-53-AC-17(a)
   - NIST-800-53-CM-6(a)
@@ -11509,8 +12237,7 @@
   - CCE-80896-4
   - CJIS-5.5.6
   - DISA-STIG-RHEL-08-020330
-  - NIST-800-171-3.1.1
-  - NIST-800-171-3.1.5
+  - NIST-800-171-03.15.01
   - NIST-800-53-AC-17(a)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
@@ -11567,7 +12294,9 @@
   tags:
   - CCE-80897-2
   - DISA-STIG-RHEL-08-010522
-  - NIST-800-171-3.1.12
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
   - NIST-800-53-AC-17(a)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
@@ -11621,7 +12350,6 @@
   tags:
   - CCE-80898-0
   - DISA-STIG-RHEL-08-010521
-  - NIST-800-171-3.1.12
   - NIST-800-53-AC-17(a)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
@@ -11674,7 +12402,7 @@
   tags:
   - CCE-80899-8
   - CJIS-5.5.6
-  - NIST-800-171-3.1.12
+  - NIST-800-171-03.15.01
   - NIST-800-53-AC-17(a)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
@@ -11731,8 +12459,9 @@
   - CCE-80901-2
   - CJIS-5.5.6
   - DISA-STIG-RHEL-08-010550
-  - NIST-800-171-3.1.1
-  - NIST-800-171-3.1.5
+  - NIST-800-171-03.01.05
+  - NIST-800-171-03.01.06
+  - NIST-800-171-03.01.07
   - NIST-800-53-AC-17(a)
   - NIST-800-53-AC-6(2)
   - NIST-800-53-CM-6(a)
@@ -11792,7 +12521,6 @@
   tags:
   - CCE-80902-0
   - DISA-STIG-RHEL-08-010520
-  - NIST-800-171-3.1.12
   - NIST-800-53-AC-17(a)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
@@ -11899,7 +12627,7 @@
   - CCE-80903-8
   - CJIS-5.5.6
   - DISA-STIG-RHEL-08-010830
-  - NIST-800-171-3.1.12
+  - NIST-800-171-03.15.01
   - NIST-800-53-AC-17(a)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
@@ -11956,7 +12684,6 @@
   tags:
   - CCE-80904-6
   - DISA-STIG-RHEL-08-010500
-  - NIST-800-171-3.1.12
   - NIST-800-53-AC-17(a)
   - NIST-800-53-AC-6
   - NIST-800-53-CM-6(a)
@@ -12010,7 +12737,6 @@
   - CCE-80905-3
   - CJIS-5.5.6
   - DISA-STIG-RHEL-08-010040
-  - NIST-800-171-3.1.9
   - NIST-800-53-AC-17(a)
   - NIST-800-53-AC-8(a)
   - NIST-800-53-AC-8(c)
@@ -12163,6 +12889,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-83500-9
+  - NIST-800-171-03.03.02
   - PCI-DSSv4-2.2
   - PCI-DSSv4-2.2.6
   - low_complexity
@@ -12176,7 +12903,7 @@
   ansible.builtin.lineinfile:
     path: /etc/usbguard/rules.conf
     create: true
-    regexp: ''
+    mode: '0600'
     line: allow with-interface match-all { 03:*:* 09:00:* }
     state: present
   when:
@@ -12215,7 +12942,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12342,7 +13069,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12470,7 +13197,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12504,7 +13231,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12539,7 +13266,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12573,7 +13300,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12606,7 +13333,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12640,7 +13367,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12674,7 +13401,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12709,7 +13436,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12743,7 +13470,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12778,7 +13505,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12812,7 +13539,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12845,7 +13572,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12879,7 +13606,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12913,7 +13640,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12948,7 +13675,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -12982,7 +13709,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -13017,7 +13744,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -13051,7 +13778,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -13084,7 +13811,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -13118,7 +13845,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -13152,7 +13879,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -13187,7 +13914,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -13221,7 +13948,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -13256,7 +13983,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -13290,7 +14017,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -13323,7 +14050,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -13357,7 +14084,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -13391,7 +14118,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -13426,7 +14153,7 @@
   tags:
   - CCE-80723-0
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -13459,6 +14186,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-86196-3
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13490,6 +14218,7 @@
   - find_existing_watch_rules_d.matched is defined and find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-86196-3
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13520,6 +14249,7 @@
     find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-86196-3
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13550,6 +14280,7 @@
     find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-86196-3
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13580,6 +14311,7 @@
   - find_existing_watch_rules_d.matched is defined and find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-86196-3
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13610,6 +14342,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-86196-3
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13641,6 +14374,7 @@
   - find_existing_watch_audit_rules.matched is defined and find_existing_watch_audit_rules.matched == 0
   tags:
   - CCE-86196-3
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13671,6 +14405,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-86199-7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13702,6 +14437,7 @@
   - find_existing_watch_rules_d.matched is defined and find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-86199-7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13732,6 +14468,7 @@
     find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-86199-7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13762,6 +14499,7 @@
     find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-86199-7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13792,6 +14530,7 @@
   - find_existing_watch_rules_d.matched is defined and find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-86199-7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13822,6 +14561,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-86199-7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13853,6 +14593,7 @@
   - find_existing_watch_audit_rules.matched is defined and find_existing_watch_audit_rules.matched == 0
   tags:
   - CCE-86199-7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13883,6 +14624,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-86204-5
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13914,6 +14656,7 @@
   - find_existing_watch_rules_d.matched is defined and find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-86204-5
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13944,6 +14687,7 @@
     find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-86204-5
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -13974,6 +14718,7 @@
     find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-86204-5
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -14004,6 +14749,7 @@
   - find_existing_watch_rules_d.matched is defined and find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-86204-5
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -14034,6 +14780,7 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-86204-5
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -14065,6 +14812,7 @@
   - find_existing_watch_audit_rules.matched is defined and find_existing_watch_audit_rules.matched == 0
   tags:
   - CCE-86204-5
+  - NIST-800-171-03.03.02
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-12.1(iv)
   - PCI-DSSv4-10.2
@@ -14095,7 +14843,8 @@
   tags:
   - CCE-80743-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(7)(b)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14133,7 +14882,8 @@
   tags:
   - CCE-80743-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(7)(b)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14169,7 +14919,8 @@
   tags:
   - CCE-80743-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(7)(b)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14207,7 +14958,8 @@
   tags:
   - CCE-80743-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(7)(b)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14244,7 +14996,8 @@
   tags:
   - CCE-80743-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(7)(b)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14280,7 +15033,8 @@
   tags:
   - CCE-80743-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(7)(b)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14317,7 +15071,8 @@
   tags:
   - CCE-80743-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(7)(b)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14353,7 +15108,8 @@
   tags:
   - CCE-80743-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(7)(b)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14391,7 +15147,8 @@
   tags:
   - CCE-80743-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(7)(b)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14427,7 +15184,8 @@
   tags:
   - CCE-80743-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(7)(b)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14465,7 +15223,8 @@
   tags:
   - CCE-80743-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(7)(b)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14502,7 +15261,8 @@
   tags:
   - CCE-80743-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(7)(b)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14538,7 +15298,8 @@
   tags:
   - CCE-80743-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(7)(b)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14575,7 +15336,8 @@
   tags:
   - CCE-80743-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(7)(b)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14614,7 +15376,8 @@
   - CCE-80758-6
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030170
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14653,7 +15416,8 @@
   - CCE-80758-6
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030170
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14691,7 +15455,8 @@
   - CCE-80758-6
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030170
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14728,7 +15493,8 @@
   - CCE-80758-6
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030170
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14766,7 +15532,8 @@
   - CCE-80758-6
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030170
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14804,7 +15571,8 @@
   - CCE-80758-6
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030170
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14843,7 +15611,8 @@
   - CCE-80758-6
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030170
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14881,7 +15650,8 @@
   - CCE-80759-4
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030160
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14920,7 +15690,8 @@
   - CCE-80759-4
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030160
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14958,7 +15729,8 @@
   - CCE-80759-4
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030160
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -14995,7 +15767,8 @@
   - CCE-80759-4
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030160
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15033,7 +15806,8 @@
   - CCE-80759-4
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030160
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15071,7 +15845,8 @@
   - CCE-80759-4
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030160
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15110,7 +15885,8 @@
   - CCE-80759-4
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030160
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15148,7 +15924,8 @@
   - CCE-80760-2
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030140
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15187,7 +15964,8 @@
   - CCE-80760-2
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030140
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15225,7 +16003,8 @@
   - CCE-80760-2
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030140
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15263,7 +16042,8 @@
   - CCE-80760-2
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030140
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15302,7 +16082,8 @@
   - CCE-80760-2
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030140
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15340,7 +16121,8 @@
   - CCE-80760-2
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030140
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15380,7 +16162,8 @@
   - CCE-80760-2
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030140
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15418,7 +16201,8 @@
   - CCE-80761-0
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030150
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15457,7 +16241,8 @@
   - CCE-80761-0
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030150
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15495,7 +16280,8 @@
   - CCE-80761-0
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030150
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15532,7 +16318,8 @@
   - CCE-80761-0
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030150
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15570,7 +16357,8 @@
   - CCE-80761-0
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030150
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15608,7 +16396,8 @@
   - CCE-80761-0
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030150
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15647,7 +16436,8 @@
   - CCE-80761-0
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030150
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15685,7 +16475,8 @@
   - CCE-80762-8
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030130
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15724,7 +16515,8 @@
   - CCE-80762-8
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030130
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15762,7 +16554,8 @@
   - CCE-80762-8
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030130
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15799,7 +16592,8 @@
   - CCE-80762-8
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030130
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15837,7 +16631,8 @@
   - CCE-80762-8
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030130
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15875,7 +16670,8 @@
   - CCE-80762-8
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030130
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15914,7 +16710,8 @@
   - CCE-80762-8
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030130
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -15951,7 +16748,8 @@
   - CCE-80685-1
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030490
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
   - NIST-800-53-CM-6(a)
@@ -16080,7 +16878,8 @@
   - CCE-80685-1
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030490
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
   - NIST-800-53-CM-6(a)
@@ -16210,7 +17009,8 @@
   - CCE-80685-1
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030490
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
   - NIST-800-53-CM-6(a)
@@ -16244,7 +17044,8 @@
   - CCE-80686-9
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030480
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
   - NIST-800-53-CM-6(a)
@@ -16375,7 +17176,8 @@
   - CCE-80686-9
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030480
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
   - NIST-800-53-CM-6(a)
@@ -16507,7 +17309,8 @@
   - CCE-80686-9
   - CJIS-5.4.1.1
   - DISA-STIG-RHEL-08-030480
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
   - NIST-800-53-CM-6(a)
@@ -16628,7 +17431,8 @@
   tags:
   - CCE-80698-4
   - DISA-STIG-RHEL-08-030260
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.01
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -16747,7 +17551,6 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-80699-2
-  - NIST-800-171-3.1.7
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -16868,7 +17671,6 @@
   tags:
   - CCE-80700-8
   - DISA-STIG-RHEL-08-030313
-  - NIST-800-171-3.1.7
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -17110,7 +17912,6 @@
   tags:
   - CCE-80701-6
   - DISA-STIG-RHEL-08-030316
-  - NIST-800-171-3.1.7
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17257,7 +18058,6 @@
   tags:
   - CCE-80709-9
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17386,7 +18186,6 @@
   tags:
   - CCE-80709-9
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17516,7 +18315,6 @@
   tags:
   - CCE-80709-9
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17549,7 +18347,8 @@
   tags:
   - CCE-80718-0
   - DISA-STIG-RHEL-08-030590
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17586,7 +18385,8 @@
   tags:
   - CCE-80718-0
   - DISA-STIG-RHEL-08-030590
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17622,7 +18422,8 @@
   tags:
   - CCE-80718-0
   - DISA-STIG-RHEL-08-030590
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17657,7 +18458,8 @@
   tags:
   - CCE-80718-0
   - DISA-STIG-RHEL-08-030590
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17694,7 +18496,8 @@
   tags:
   - CCE-80718-0
   - DISA-STIG-RHEL-08-030590
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17730,7 +18533,8 @@
   tags:
   - CCE-80718-0
   - DISA-STIG-RHEL-08-030590
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17768,7 +18572,8 @@
   tags:
   - CCE-80718-0
   - DISA-STIG-RHEL-08-030590
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17804,7 +18609,8 @@
   tags:
   - CCE-80719-8
   - DISA-STIG-RHEL-08-030600
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17841,7 +18647,8 @@
   tags:
   - CCE-80719-8
   - DISA-STIG-RHEL-08-030600
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17877,7 +18684,8 @@
   tags:
   - CCE-80719-8
   - DISA-STIG-RHEL-08-030600
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17912,7 +18720,8 @@
   tags:
   - CCE-80719-8
   - DISA-STIG-RHEL-08-030600
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17948,7 +18757,8 @@
   tags:
   - CCE-80719-8
   - DISA-STIG-RHEL-08-030600
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -17984,7 +18794,8 @@
   tags:
   - CCE-80719-8
   - DISA-STIG-RHEL-08-030600
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -18021,7 +18832,8 @@
   tags:
   - CCE-80719-8
   - DISA-STIG-RHEL-08-030600
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-171-03.03.03
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -18055,7 +18867,6 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-80720-6
-  - NIST-800-171-3.1.7
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -18090,7 +18901,6 @@
   - find_existing_watch_rules_d.matched is defined and find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-80720-6
-  - NIST-800-171-3.1.7
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -18124,7 +18934,6 @@
     find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-80720-6
-  - NIST-800-171-3.1.7
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -18157,7 +18966,6 @@
     find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-80720-6
-  - NIST-800-171-3.1.7
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -18191,7 +18999,6 @@
   - find_existing_watch_rules_d.matched is defined and find_existing_watch_rules_d.matched == 0
   tags:
   - CCE-80720-6
-  - NIST-800-171-3.1.7
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -18225,7 +19032,6 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-80720-6
-  - NIST-800-171-3.1.7
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -18260,7 +19066,6 @@
   - find_existing_watch_audit_rules.matched is defined and find_existing_watch_audit_rules.matched == 0
   tags:
   - CCE-80720-6
-  - NIST-800-171-3.1.7
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -18293,7 +19098,7 @@
   tags:
   - CCE-80724-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -18310,7 +19115,7 @@
 - name: Ensure auditd Collects Information on the Use of Privileged Commands - Search for Privileged Commands in Eligible
     Mount Points
   ansible.builtin.shell:
-    cmd: find {{ item }} -xdev -perm /6000 -type f 2>/dev/null
+    cmd: find {{ item }} -xdev -perm /6000 -type f -not -path "/var/tmp/dracut*" 2>/dev/null
   register: result_privileged_commands_search
   changed_when: false
   failed_when: false
@@ -18327,7 +19132,7 @@
   tags:
   - CCE-80724-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -18359,7 +19164,73 @@
   tags:
   - CCE-80724-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
+  - NIST-800-53-AC-2(4)
+  - NIST-800-53-AC-6(9)
+  - NIST-800-53-AU-12(c)
+  - NIST-800-53-AU-2(d)
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-10.2.2
+  - audit_rules_privileged_commands
+  - configure_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+
+- name: Ensure auditd Collects Information on the Use of Privileged Commands - Fallback search when mount enumeration found
+    nothing
+  ansible.builtin.shell:
+    cmd: find / -xdev -perm /6000 -type f -not -path "/sysroot/*" -not -path "/var/tmp/dracut*" 2>/dev/null
+  register: result_privileged_commands_fallback
+  changed_when: false
+  failed_when: false
+  when:
+  - audit_rules_privileged_commands | bool
+  - configure_strategy | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - '"audit" in ansible_facts.packages'
+  - '"kernel-core" in ansible_facts.packages'
+  - privileged_commands | default([]) | length == 0
+  tags:
+  - CCE-80724-8
+  - CJIS-5.4.1.1
+  - NIST-800-171-03.03.02
+  - NIST-800-53-AC-2(4)
+  - NIST-800-53-AC-6(9)
+  - NIST-800-53-AU-12(c)
+  - NIST-800-53-AU-2(d)
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-10.2.2
+  - audit_rules_privileged_commands
+  - configure_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+
+- name: Ensure auditd Collects Information on the Use of Privileged Commands - Use fallback privileged command list
+  ansible.builtin.set_fact:
+    privileged_commands: '{{ result_privileged_commands_fallback.stdout_lines }}'
+  when:
+  - audit_rules_privileged_commands | bool
+  - configure_strategy | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - '"audit" in ansible_facts.packages'
+  - '"kernel-core" in ansible_facts.packages'
+  - privileged_commands | default([]) | length == 0
+  - result_privileged_commands_fallback.stdout is defined
+  - result_privileged_commands_fallback.stdout | trim | length > 0
+  tags:
+  - CCE-80724-8
+  - CJIS-5.4.1.1
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -18428,7 +19299,7 @@
   tags:
   - CCE-80724-8
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-2(4)
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
@@ -18459,7 +19330,7 @@
   tags:
   - CCE-80745-3
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -18586,7 +19457,7 @@
   tags:
   - CCE-80745-3
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -18713,7 +19584,7 @@
   tags:
   - CCE-80745-3
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -18745,7 +19616,7 @@
   tags:
   - CCE-80746-1
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -18866,7 +19737,7 @@
   tags:
   - CCE-80746-1
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -18988,7 +19859,7 @@
   tags:
   - CCE-80746-1
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -19020,7 +19891,7 @@
   tags:
   - CCE-80747-9
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -19147,7 +20018,7 @@
   tags:
   - CCE-80747-9
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -19275,7 +20146,7 @@
   tags:
   - CCE-80747-9
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -19403,7 +20274,6 @@
   tags:
   - CCE-80748-7
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -19436,7 +20306,7 @@
   tags:
   - CCE-80749-5
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -19470,7 +20340,7 @@
   tags:
   - CCE-80749-5
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -19504,7 +20374,7 @@
   tags:
   - CCE-80749-5
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -19537,7 +20407,7 @@
   tags:
   - CCE-80749-5
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -19571,7 +20441,7 @@
   tags:
   - CCE-80749-5
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -19604,7 +20474,7 @@
   tags:
   - CCE-80749-5
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -19639,7 +20509,7 @@
   tags:
   - CCE-80749-5
   - CJIS-5.4.1.1
-  - NIST-800-171-3.1.7
+  - NIST-800-171-03.03.02
   - NIST-800-53-AC-6(9)
   - NIST-800-53-AU-12(c)
   - NIST-800-53-AU-2(d)
@@ -19673,7 +20543,6 @@
   - '"kernel-core" in ansible_facts.packages'
   tags:
   - CCE-80680-2
-  - NIST-800-171-3.3.1
   - NIST-800-53-AU-11
   - NIST-800-53-CM-6(a)
   - auditd_data_retention_flush
@@ -19837,7 +20706,7 @@
   - low_complexity | bool
   - low_disruption | bool
   - medium_severity | bool
-  - no_reboot_needed | bool
+  - reboot_required | bool
   - restrict_strategy | bool
   - '"audit" in ansible_facts.packages'
   - '"kernel-core" in ansible_facts.packages'
@@ -19852,7 +20721,7 @@
   - low_complexity
   - low_disruption
   - medium_severity
-  - no_reboot_needed
+  - reboot_required
   - restrict_strategy
 
 - name: Set type of computer node name logging in audit logs
@@ -19889,7 +20758,7 @@
   - low_complexity | bool
   - low_disruption | bool
   - medium_severity | bool
-  - no_reboot_needed | bool
+  - reboot_required | bool
   - restrict_strategy | bool
   - '"audit" in ansible_facts.packages'
   - '"kernel-core" in ansible_facts.packages'
@@ -19904,7 +20773,7 @@
   - low_complexity
   - low_disruption
   - medium_severity
-  - no_reboot_needed
+  - reboot_required
   - restrict_strategy
 
 - name: Write Audit Logs to the Disk
